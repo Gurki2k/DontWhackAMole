@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/arcademachine/cabinet.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/arcademachine/BetterArcadeMachine-4_holes_ArcadeTexture2.png" id="2"]
+[ext_resource type="Material" path="res://assets/hats/materials/outline.tres" id="3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+next_pass = ExtResource("3")
+shader_parameter/art = ExtResource("2")
+shader_parameter/gloss = 1.0
+shader_parameter/rims = 1.0
+shader_parameter/stars = 1.1
+shader_parameter/hole_glow = 0.9

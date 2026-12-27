@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/hats/hat_paint.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/tint = Color(1, 0.5, 0.08, 1)
+shader_parameter/metal = 0.6
+shader_parameter/roughness = 0.1
+shader_parameter/glint = 1.1
+shader_parameter/edge_tint = Color(1, 0.8, 0.4, 1)
+shader_parameter/edge = 0.4
+shader_parameter/fade = 0.7

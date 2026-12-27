@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/hats/cat_ears_hat_1/cat_ears.tscn" id="base"]
+[ext_resource type="Material" path="res://assets/hats/materials/cat_ghost.tres" id="cat_ghost"]
+[ext_resource type="Material" path="res://assets/hats/materials/whisker_ghost.tres" id="whisker_ghost"]
+
+[node name="cat_ghost" instance=ExtResource("base")]
+
+[node name="Plane" parent="cat_ears" index="0"]
+surface_material_override/0 = ExtResource("cat_ghost")
+
+[node name="Plane_001" parent="cat_ears" index="1"]
+surface_material_override/0 = ExtResource("cat_ghost")
+
+[node name="MeshInstance3D3" parent="." index="1"]
+material_override = ExtResource("whisker_ghost")
+
+[node name="MeshInstance3D4" parent="." index="2"]
+material_override = ExtResource("whisker_ghost")
+
+[node name="MeshInstance3D5" parent="." index="3"]
+material_override = ExtResource("whisker_ghost")
+
+[node name="MeshInstance3D6" parent="." index="4"]
+material_override = ExtResource("whisker_ghost")
+
+[node name="MeshInstance3D7" parent="." index="5"]
+material_override = ExtResource("whisker_ghost")
+
+[node name="MeshInstance3D8" parent="." index="6"]
+material_override = ExtResource("whisker_ghost")
+
+[editable path="cat_ears"]

@@ -13,7 +13,6 @@ var DEBUG_UNLOCK_ALL_HATS := OS.is_debug_build()
 var HTTPRequestNode: HTTPRequest
 var UnlocksHTTPRequest: HTTPRequest
 var CurrencyHTTPRequest: HTTPRequest
-var BuyContentHTTPRequest: HTTPRequest
 var GetUnlocksHTTPRequest: HTTPRequest
 var GetHighscoreHTTPRequest: HTTPRequest
 
@@ -41,33 +40,58 @@ var CurrentHat: Node3D
 var AccountCurrency: int
 
 var BuyRequestID: int = -1
+
+## Account writes run one at a time, and reads wait for them.
+var _pendingPurchase: int = -1 # hat being saved, -1 = none
+var _coinsInFlight := false
+var _queuedCoins: int = 0
+var _refreshQueued := false
+
+var _sendingHighscore: int = 0
+var _submittedHighscore: int = 0 # best the server is known to have
 var Player: Mole
 
 
 func _ready() -> void:
 	UnlockablesArray = Unlockables.UnlockedContent
-	Unlockables_dict = {}
-	PopulateUnlockablesDict()
-
 	SetDefaultUser()
 
 
-func PopulateUnlockablesDict() -> void:
-	for unlockable in UnlockablesArray:
-		if DEBUG_UNLOCK_ALL_HATS:
-			unlockable.IsUnlocked = true
-		Unlockables_dict[unlockable.ContentID] = unlockable.IsUnlocked
-
-
+## Signs out and wipes everything from the previous account.
 func SetDefaultUser() -> void:
-	Username = "Guest"
-	if UsernameLabel != null:
-		UsernameLabel.text = "Guest"
+	SetUsername("Guest")
 	LoggedIn = false
+	Email = ""
 	IdToken = ""
 	RefreshToken = ""
 	LocalId = ""
 	TokenExpiresAt = 0.0
+	UserHighScore = 0
+	_submittedHighscore = 0
+	AccountCurrency = 0
+	BuyRequestID = -1
+	_pendingPurchase = -1
+	_coinsInFlight = false
+	_queuedCoins = 0
+	_refreshQueued = false
+	for c in UnlockablesArray:
+		Unlockables_dict[c.ContentID] = false
+	UpdateShopUI()
+
+
+## Server values can be missing or the wrong type.
+static func Num(value: Variant) -> float:
+	return float(value) if value is float or value is int else 0.0
+
+
+## `highscore` arrives as a number or as a list of numbers.
+static func BestScore(value: Variant) -> float:
+	if not value is Array:
+		return Num(value)
+	var best := 0.0
+	for v in value:
+		best = maxf(best, Num(v))
+	return best
 
 
 func SetTokens(id_token: String, refresh_token: String, expires_in: Variant, local_id: String) -> void:
@@ -84,15 +108,7 @@ func TokenValid() -> bool:
 
 func SetUnlocksDict(unlockables: Variant) -> void:
 	UpdateUnlockablesDict(unlockables)
-	if DEBUG_UNLOCK_ALL_HATS:
-		for c in UnlockablesArray:
-			Unlockables_dict[c.ContentID] = true
 	UpdateShopUI()
-
-
-func PurchasedItemUpdate(_unlockables: Variant) -> void:
-	UpdateUnlockablesDict(_unlockables)
-	UpdateUnlockedContentRequest(Unlockables_dict)
 
 
 ## `unlockables` comes from a server response - it may not be a Dictionary, and
@@ -104,7 +120,7 @@ func UpdateUnlockablesDict(unlockables: Variant) -> void:
 		if str(key).is_valid_int():
 			var idx := int(key)
 			if idx >= 0 and idx < UnlockablesArray.size():
-				Unlockables_dict[idx] = unlockables[key]
+				Unlockables_dict[idx] = unlockables[key] is bool and unlockables[key]
 
 
 func GetUnlocksDict() -> Dictionary:
@@ -115,16 +131,19 @@ func LoginInitialisation() -> void:
 	HTTPRequestNode = get_node("../Node3D/UI/HighscoreRequest")
 	UnlocksHTTPRequest = get_node("../Node3D/UnlocksRequest")
 	CurrencyHTTPRequest = get_node("../Node3D/CurrencyUpdateRequest")
-	BuyContentHTTPRequest = get_node("../Node3D/BuyAttempt")
 	GetUnlocksHTTPRequest = get_node("../Node3D/UnlocksInfo")
 	GetHighscoreHTTPRequest = get_node("../Node3D/UI/GetHighscore")
 	Player = get_node("../Node3D/Mole")
 
 	UsernameLabel = get_node("../Node3D/UI/Menu/Menu/AccountMenu/MarginContainer/LoggedInScreen/VBoxContainer/UserLabel")
 
+	# time out instead of hanging, never follow redirects
+	for r: HTTPRequest in get_node("../Node3D").find_children("*", "HTTPRequest"):
+		r.timeout = 15.0
+		r.max_redirects = 0
+	HTTPRequestNode.request_completed.connect(_on_highscore_sent)
+
 	SetDefaultUser()
-	GetUnlockedContentRequest()
-	# GetHighscoreRequest()
 
 
 func SetUsername(username: String) -> void:
@@ -133,24 +152,29 @@ func SetUsername(username: String) -> void:
 		UsernameLabel.text = username
 
 
-func SetEmail(email: String) -> void:
+func Login(username: String, email: String, response: Dictionary) -> void:
+	SetDefaultUser()
+	SetUsername(username)
 	Email = email
-
-
-func GetUsername() -> String:
-	if UsernameLabel != null:
-		return UsernameLabel.text
-	return Username
+	LoggedIn = true
+	SetTokens(str(response.get("id_token", "")), str(response.get("refresh_token", "")), response.get("expires_in", ""), str(response.get("local_id", "")))
+	Player.LoadLocalScores()
+	SetServerHighscore(BestScore(response.get("highscore", 0)))
 
 
 func Logout() -> void:
+	# replies for the old account must not land on whoever is next
+	for r: HTTPRequest in [HTTPRequestNode, UnlocksHTTPRequest, CurrencyHTTPRequest, GetUnlocksHTTPRequest, GetHighscoreHTTPRequest]:
+		r.cancel_request()
+	UnequipHat()
 	SetDefaultUser()
+	Player.LoadLocalScores()
 
 
-func Login(username: String) -> void:
-	SetUsername(username)
-	LoggedIn = true
-	print(Email)
+func SetServerHighscore(value: float) -> void:
+	SetHighscore(value)
+	_submittedHighscore = UserHighScore
+	Player.SetHighScore(UserHighScore)
 
 
 func SetHighscore(value: float) -> void:
@@ -162,32 +186,54 @@ func GetHighscore() -> float:
 
 
 func CheckUnlockedContent(contentBuyID: int) -> void:
+	if not LoggedIn:
+		return
 	BuyRequestID = contentBuyID
 	GetUnlockedContentRequest()
 
 
+## Saves the unlock first, coins are taken once the server has it.
 func FinalBuyCheck() -> void:
-	print("Buy request 3")
-	# C#: Unlockables_dict.TryGetValue(BuyRequestID, out isUnlocked) && !isUnlocked && ...
-	# i.e. the id must actually be in the dict AND currently locked. `.get(id, false)
-	# == false` would also be true for a missing id (e.g. the sentinel -1), which
-	# then indexed UnlockablesArray[-1] and could spend the player's coins on load.
-	if Unlockables_dict.has(BuyRequestID) and Unlockables_dict[BuyRequestID] == false and AccountCurrency >= UnlockablesArray[BuyRequestID].ContentPrice:
-		Unlockables_dict[BuyRequestID] = true
-		BuyContentRequest()
-		Update()
-		SteamManager.Unlock("ACH_FIRST_HAT")
-		if not DEBUG_UNLOCK_ALL_HATS:
-			var all_owned := true
-			for c in UnlockablesArray:
-				if not Unlockables_dict.get(c.ContentID, false):
-					all_owned = false
-					break
-			if all_owned:
-				SteamManager.Unlock("ACH_ALL_HATS")
-	else:
-		print("Item is already unlocked or insufficient funds.")
+	var id := BuyRequestID
 	BuyRequestID = -1
+	if _pendingPurchase >= 0 or Unlockables_dict.get(id, true) or AccountCurrency < UnlockablesArray[id].ContentPrice or not CanUnlock(id):
+		return
+	Unlockables_dict[id] = true
+	if UpdateUnlockedContentRequest(Unlockables_dict) == OK:
+		_pendingPurchase = id
+	else:
+		Unlockables_dict[id] = false
+
+
+func OnUnlocksSaved(ok: bool) -> void:
+	var id := _pendingPurchase
+	_pendingPurchase = -1
+	if id < 0:
+		return
+	if ok:
+		AccountCurrency -= UnlockablesArray[id].ContentPrice
+		UpdateUserCurrency(-UnlockablesArray[id].ContentPrice)
+		SteamManager.Unlock("ACH_FIRST_HAT")
+		if UnlockablesArray.all(func(c): return c.Requires >= 0 or Unlockables_dict[c.ContentID]):
+			SteamManager.Unlock("ACH_ALL_HATS")
+	else:
+		Unlockables_dict[id] = false
+	UpdateShopUI()
+	_runQueuedRefresh()
+
+
+## Tiers have to be bought in order.
+func CanUnlock(id: int) -> bool:
+	var needed: int = UnlockablesArray[id].Requires
+	return needed < 0 or Unlockables_dict[needed]
+
+
+func IsBuying() -> bool:
+	return BuyRequestID >= 0 or _pendingPurchase >= 0
+
+
+func OnUnlocksInfoFailed() -> void:
+	BuyRequestID = -1 # or the purchase would go through on some later refresh
 
 
 func UpdateShopUI() -> void:
@@ -197,39 +243,47 @@ func UpdateShopUI() -> void:
 
 
 func EquipHat(hatIndex: int) -> void:
-	print("Equip called")
-	if CurrentHat == null:
-		print("Equipping new hat")
-		CurrentHat = UnlockablesArray[hatIndex].ContentScene.instantiate()
-		(Player.get_node("HatMount") as Node3D).add_child(CurrentHat)
-		EquippedHatIndex = hatIndex
-	else:
-		print("Equipping new hat")
-		CurrentHat.queue_free()
-		CurrentHat = UnlockablesArray[hatIndex].ContentScene.instantiate()
-		(Player.get_node("HatMount") as Node3D).add_child(CurrentHat)
-		EquippedHatIndex = hatIndex
+	UnequipHat()
+	CurrentHat = UnlockablesArray[hatIndex].ContentScene.instantiate()
+	(Player.get_node("HatMount") as Node3D).add_child(CurrentHat)
+	EquippedHatIndex = hatIndex
 
 
 func UnequipHat() -> void:
-	CurrentHat.queue_free()
+	if CurrentHat != null:
+		CurrentHat.queue_free()
 	CurrentHat = null
 	EquippedHatIndex = -1
 
 
-func GetUnlockedContentRequest() -> int:
+func GetUnlockedContentRequest() -> void:
+	if not LoggedIn:
+		return
+	if _pendingPurchase >= 0 or _coinsInFlight:
+		_refreshQueued = true
+		return
 	var userData := UserCreditentials.create(Username, Email, 0.0, Unlockables_dict)
-	return GetUnlocksHTTPRequest.request(BASE_URL + "/get-unlocks", JSON_HEADERS, HTTPClient.METHOD_GET, userData.to_json())
+	GetUnlocksHTTPRequest.request(BASE_URL + "/get-unlocks", JSON_HEADERS, HTTPClient.METHOD_GET, userData.to_json())
 
 
-func BuyContentRequest() -> int:
-	var userData := UserCreditentials.create(Username, Email, 0.0, Unlockables_dict)
-	return BuyContentHTTPRequest.request(BASE_URL + "/buy-attempt", JSON_HEADERS, HTTPClient.METHOD_GET, userData.to_json())
+func _runQueuedRefresh() -> void:
+	if _refreshQueued and _pendingPurchase < 0 and not _coinsInFlight:
+		_refreshQueued = false
+		GetUnlockedContentRequest()
 
 
-func HighscoreUpdateRequest() -> int:
+## Sends the best score if the server doesn't have it yet.
+func SubmitHighscore() -> void:
+	if not LoggedIn or UserHighScore <= _submittedHighscore:
+		return
 	var userData := UserCreditentials.create(Username, Email, GetHighscore())
-	return HTTPRequestNode.request(BASE_URL + "/update-highscore", JSON_HEADERS, HTTPClient.METHOD_POST, userData.to_json())
+	if HTTPRequestNode.request(BASE_URL + "/update-highscore", JSON_HEADERS, HTTPClient.METHOD_POST, userData.to_json()) == OK:
+		_sendingHighscore = UserHighScore
+
+
+func _on_highscore_sent(_result: int, responseCode: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
+	if responseCode == 200 or responseCode == 201:
+		_submittedHighscore = _sendingHighscore
 
 
 func GetHighscoreRequest() -> int:
@@ -238,21 +292,28 @@ func GetHighscoreRequest() -> int:
 
 
 func UpdateUnlockedContentRequest(_unlockables_dict: Dictionary) -> int:
-	print(_unlockables_dict)
 	var userData := UserCreditentials.create(Username, Email, 0.0, _unlockables_dict)
 	return UnlocksHTTPRequest.request(BASE_URL + "/update-unlocks", JSON_HEADERS, HTTPClient.METHOD_POST, userData.to_json())
 
 
-func UpdateUserCurrency(CollectedCoins: int) -> int:
-	print("CoinsInPOSTCall: " + str(CollectedCoins))
-	var userData := UserCreditentials.create(Username, Email, GetHighscore(), null, CollectedCoins)
-	print("CoinsInUserData:" + str(userData.collected_coins))
-	var userDataJson := userData.to_json()
-	var error := CurrencyHTTPRequest.request(BASE_URL + "/update-user-currency", JSON_HEADERS, HTTPClient.METHOD_POST, userDataJson)
-	print(userDataJson)
-	return error
+## Adds (or, when negative, spends) coins on the account.
+func UpdateUserCurrency(CollectedCoins: int) -> void:
+	if not LoggedIn:
+		return
+	_queuedCoins += CollectedCoins
+	_sendCoins()
 
 
-func Update() -> void:
-	UpdateUserCurrency(-UnlockablesArray[BuyRequestID].ContentPrice)
-	UpdateUnlockedContentRequest(Unlockables_dict)
+func _sendCoins() -> void:
+	if _coinsInFlight or _queuedCoins == 0:
+		return
+	var userData := UserCreditentials.create(Username, Email, GetHighscore(), null, _queuedCoins)
+	if CurrencyHTTPRequest.request(BASE_URL + "/update-user-currency", JSON_HEADERS, HTTPClient.METHOD_POST, userData.to_json()) == OK:
+		_coinsInFlight = true
+		_queuedCoins = 0
+
+
+func OnCoinsSent() -> void:
+	_coinsInFlight = false
+	_sendCoins()
+	_runQueuedRefresh()

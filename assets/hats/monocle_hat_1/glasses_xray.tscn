@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/hats/monocle_hat_1/monocle_hat.tscn" id="base"]
+[ext_resource type="Material" path="res://assets/hats/materials/glasses_xray_lens.tres" id="glasses_xray_lens"]
+[ext_resource type="Material" path="res://assets/hats/materials/glasses_xray.tres" id="glasses_xray"]
+
+[node name="glasses_xray" instance=ExtResource("base")]
+
+[node name="Circle" parent="glasses" index="0"]
+surface_material_override/0 = ExtResource("glasses_xray_lens")
+
+[node name="Circle_001" parent="glasses" index="1"]
+surface_material_override/0 = ExtResource("glasses_xray_lens")
+
+[node name="Cube" parent="glasses" index="2"]
+surface_material_override/0 = ExtResource("glasses_xray")
+
+[node name="Cylinder" parent="glasses" index="3"]
+surface_material_override/0 = ExtResource("glasses_xray")
+
+[node name="Cylinder_001" parent="glasses" index="4"]
+surface_material_override/0 = ExtResource("glasses_xray")
+
+[node name="Plane" parent="glasses" index="5"]
+surface_material_override/0 = ExtResource("glasses_xray")
+
+[node name="Plane_001" parent="glasses" index="6"]
+surface_material_override/0 = ExtResource("glasses_xray")
+
+[editable path="glasses"]

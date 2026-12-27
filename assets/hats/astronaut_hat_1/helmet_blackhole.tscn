@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/hats/astronaut_hat_1/astronaut_hat.tscn" id="base"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_hole.tres" id="helmet_hole"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_hole_visor.tres" id="helmet_hole_visor"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_accretion.tres" id="helmet_accretion"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_gravity.tres" id="helmet_gravity"]
+
+[sub_resource type="PlaneMesh" id="disc"]
+size = Vector2(0.37, 0.37)
+
+[sub_resource type="SphereMesh" id="ball"]
+radius = 0.17
+height = 0.34
+
+[node name="helmet_blackhole" instance=ExtResource("base")]
+
+[node name="Cylinder" parent="AstroHelmet" index="0"]
+surface_material_override/0 = ExtResource("helmet_hole")
+
+[node name="Cylinder_002" parent="AstroHelmet" index="1"]
+surface_material_override/0 = ExtResource("helmet_hole")
+
+[node name="Cylinder_003" parent="AstroHelmet" index="2"]
+surface_material_override/0 = ExtResource("helmet_hole_visor")
+
+[node name="Accretion" type="MeshInstance3D" parent="." groups=["hat_fx"]]
+transform = Transform3D(0.98, 0.17, 0, -0.163, 0.94, 0.3, 0.05, -0.29, 0.955, 0, -0.005, 0)
+material_override = ExtResource("helmet_accretion")
+cast_shadow = 0
+mesh = SubResource("disc")
+
+[node name="Gravity" type="MeshInstance3D" parent="." groups=["hat_play_only"]]
+material_override = ExtResource("helmet_gravity")
+cast_shadow = 0
+mesh = SubResource("ball")
+
+[editable path="AstroHelmet"]

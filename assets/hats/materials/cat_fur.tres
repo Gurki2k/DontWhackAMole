@@ -1,0 +1,75 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/hats/hat_fur.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/hats/cat_ears_hat_1/cat_ears_Plane.png" id="2"]
+
+[sub_resource type="ShaderMaterial" id="layer7"]
+shader = ExtResource("1")
+shader_parameter/tint = Color(1, 0.95, 1.1, 1)
+shader_parameter/edge_tint = Color(0.75, 0.7, 1, 1)
+shader_parameter/tex = ExtResource("2")
+shader_parameter/skin_light = 0.05
+shader_parameter/layer = 1.000
+
+[sub_resource type="ShaderMaterial" id="layer6"]
+shader = ExtResource("1")
+next_pass = SubResource("layer7")
+shader_parameter/tint = Color(1, 0.95, 1.1, 1)
+shader_parameter/edge_tint = Color(0.75, 0.7, 1, 1)
+shader_parameter/tex = ExtResource("2")
+shader_parameter/skin_light = 0.05
+shader_parameter/layer = 0.857
+
+[sub_resource type="ShaderMaterial" id="layer5"]
+shader = ExtResource("1")
+next_pass = SubResource("layer6")
+shader_parameter/tint = Color(1, 0.95, 1.1, 1)
+shader_parameter/edge_tint = Color(0.75, 0.7, 1, 1)
+shader_parameter/tex = ExtResource("2")
+shader_parameter/skin_light = 0.05
+shader_parameter/layer = 0.714
+
+[sub_resource type="ShaderMaterial" id="layer4"]
+shader = ExtResource("1")
+next_pass = SubResource("layer5")
+shader_parameter/tint = Color(1, 0.95, 1.1, 1)
+shader_parameter/edge_tint = Color(0.75, 0.7, 1, 1)
+shader_parameter/tex = ExtResource("2")
+shader_parameter/skin_light = 0.05
+shader_parameter/layer = 0.571
+
+[sub_resource type="ShaderMaterial" id="layer3"]
+shader = ExtResource("1")
+next_pass = SubResource("layer4")
+shader_parameter/tint = Color(1, 0.95, 1.1, 1)
+shader_parameter/edge_tint = Color(0.75, 0.7, 1, 1)
+shader_parameter/tex = ExtResource("2")
+shader_parameter/skin_light = 0.05
+shader_parameter/layer = 0.429
+
+[sub_resource type="ShaderMaterial" id="layer2"]
+shader = ExtResource("1")
+next_pass = SubResource("layer3")
+shader_parameter/tint = Color(1, 0.95, 1.1, 1)
+shader_parameter/edge_tint = Color(0.75, 0.7, 1, 1)
+shader_parameter/tex = ExtResource("2")
+shader_parameter/skin_light = 0.05
+shader_parameter/layer = 0.286
+
+[sub_resource type="ShaderMaterial" id="layer1"]
+shader = ExtResource("1")
+next_pass = SubResource("layer2")
+shader_parameter/tint = Color(1, 0.95, 1.1, 1)
+shader_parameter/edge_tint = Color(0.75, 0.7, 1, 1)
+shader_parameter/tex = ExtResource("2")
+shader_parameter/skin_light = 0.05
+shader_parameter/layer = 0.143
+
+[resource]
+shader = ExtResource("1")
+next_pass = SubResource("layer1")
+shader_parameter/tint = Color(1, 0.95, 1.1, 1)
+shader_parameter/edge_tint = Color(0.75, 0.7, 1, 1)
+shader_parameter/tex = ExtResource("2")
+shader_parameter/skin_light = 0.05
+shader_parameter/layer = 0.000

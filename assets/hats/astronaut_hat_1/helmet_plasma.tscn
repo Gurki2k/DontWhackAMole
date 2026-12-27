@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/hats/astronaut_hat_1/astronaut_hat.tscn" id="base"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_plasma.tres" id="helmet_plasma"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_plasma_visor.tres" id="helmet_plasma_visor"]
+
+[node name="helmet_plasma" instance=ExtResource("base")]
+
+[node name="Cylinder" parent="AstroHelmet" index="0"]
+surface_material_override/0 = ExtResource("helmet_plasma")
+
+[node name="Cylinder_002" parent="AstroHelmet" index="1"]
+surface_material_override/0 = ExtResource("helmet_plasma")
+
+[node name="Cylinder_003" parent="AstroHelmet" index="2"]
+surface_material_override/0 = ExtResource("helmet_plasma_visor")
+
+[editable path="AstroHelmet"]

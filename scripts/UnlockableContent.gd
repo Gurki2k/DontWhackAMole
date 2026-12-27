@@ -10,9 +10,10 @@ var IsUnlocked: bool
 var ContentIcon: Texture2D
 var ContentScene: PackedScene
 var ContentPrice: int
+var Requires: int # ContentID that has to be owned first, -1 = none
 
 
-func _init(contentId: int, name: String, description: String, isUnlocked: bool, contentIcon: Texture2D, contentScene: PackedScene, contentPrice: int) -> void:
+func _init(contentId: int, name: String, description: String, isUnlocked: bool, contentIcon: Texture2D, contentScene: PackedScene, contentPrice: int, requires: int = -1) -> void:
 	ContentID = contentId
 	ContentName = name
 	Description = description
@@ -20,3 +21,4 @@ func _init(contentId: int, name: String, description: String, isUnlocked: bool, 
 	ContentIcon = contentIcon
 	ContentScene = contentScene
 	ContentPrice = contentPrice
+	Requires = requires

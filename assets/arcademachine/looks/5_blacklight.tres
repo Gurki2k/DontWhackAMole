@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/arcademachine/cabinet.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/arcademachine/BetterArcadeMachine-4_holes_ArcadeTexture2.png" id="2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/art = ExtResource("2")
+shader_parameter/paint = Color(0.2, 0.07, 0.34, 1)
+shader_parameter/gloss = 0.35
+shader_parameter/trim = 1.2
+shader_parameter/trim_a = Color(1, 0.15, 0.75, 1)
+shader_parameter/trim_b = Color(1, 0.6, 0.1, 1)
+shader_parameter/stars = 1.7
+shader_parameter/star_tint = Color(1, 0.75, 0.2, 1)
+shader_parameter/hole_glow = 1.6
+shader_parameter/hole_tint = Color(0.1, 0.8, 1, 1)
+shader_parameter/react = 1.0

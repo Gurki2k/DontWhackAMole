@@ -1,5 +1,8 @@
 [gd_scene format=4 uid="uid://bn183652vwt43"]
 
+[ext_resource type="Material" path="res://assets/hats/materials/cowboy_leather.tres" id="m_leather"]
+[ext_resource type="Material" path="res://assets/hats/materials/cowboy_band.tres" id="m_band"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w35y3"]
 resource_name = "Material.002"
 cull_mode = 2
@@ -74,3 +77,6 @@ shadow_mesh = SubResource("ArrayMesh_ujqf5")
 transform = Transform3D(0.0693802, -0.0111887, -0.0711422, 0.0157364, 0.0987539, -0.000184655, 0.0702763, -0.0110671, 0.0702763, -0.00344509, 0.0152985, -0.00589611)
 mesh = SubResource("ArrayMesh_8wam3")
 skeleton = NodePath("")
+
+surface_material_override/0 = ExtResource("m_leather")
+surface_material_override/1 = ExtResource("m_band")

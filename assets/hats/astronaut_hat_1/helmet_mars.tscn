@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/hats/astronaut_hat_1/astronaut_hat.tscn" id="base"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_mars.tres" id="helmet_mars"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_hose.tres" id="helmet_hose"]
+[ext_resource type="Material" path="res://assets/hats/materials/helmet_mars_visor.tres" id="helmet_mars_visor"]
+
+[node name="helmet_mars" instance=ExtResource("base")]
+
+[node name="Cylinder" parent="AstroHelmet" index="0"]
+surface_material_override/0 = ExtResource("helmet_mars")
+
+[node name="Cylinder_002" parent="AstroHelmet" index="1"]
+surface_material_override/0 = ExtResource("helmet_hose")
+
+[node name="Cylinder_003" parent="AstroHelmet" index="2"]
+surface_material_override/0 = ExtResource("helmet_mars_visor")
+
+[editable path="AstroHelmet"]

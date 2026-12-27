@@ -22,7 +22,6 @@ var MoleMesh: MeshInstance3D
 var LivesCounter: MeshInstance3D
 var ScoreCounter: MeshInstance3D
 var ComboCounter: MeshInstance3D
-var HighScoreMesh: MeshInstance3D
 var HighestComboMesh: MeshInstance3D
 var EarlyPopCounter: MeshInstance3D
 var ScoreAcceleration: float = 0.0
@@ -91,6 +90,7 @@ var _scoreGold: float = 0.0 # 0 = normal red, 1 = shining-hole gold, smoothed
 const ON_FIRE_AFTER := 12.0
 var OnFire: bool = false
 var _timeSinceHit: float = 0.0
+var _fireTimer: float = 0.0 # like _timeSinceHit, but losing the fire resets it too
 var OnFireMesh: MeshInstance3D
 
 ## Once lit, fire has to be "maintained" by ducking late (same cutoff PopDown()
@@ -103,7 +103,7 @@ const FIRE_METER_DRAIN_SCALE := 10.0 # points lost for an instant (ratio 0) duck
 const FIRE_METER_REGEN := 2.0        # points gained per duck at/after the cutoff
 var FireMeter: float = 0.0
 
-## Losing fire mid-run (burnout or a hit) costs extra: _timeSinceHit starts
+## Losing fire mid-run (burnout or a hit) costs extra: _fireTimer starts
 ## back below zero instead of at 0, so ON_FIRE_AFTER effectively becomes
 ## ON_FIRE_AFTER + FIRE_LOSS_COOLDOWN before it can reignite. Not applied on
 ## Restart()/leaving play - those aren't a failure, just a reset.
@@ -138,7 +138,6 @@ func _ready() -> void:
 	ScoreCounter = get_node("../%ScoreCounter")
 	ComboCounter = get_node("../%ComboCounter")
 	EarlyPopCounter = get_node("../%EarlyPopCounter")
-	HighScoreMesh = get_node("../%Highscore")
 	HighestComboMesh = get_node("../%HighestCombo")
 	Bonk = get_node("%BonkSound")
 	Move = get_node("%MoveSound")
@@ -157,9 +156,7 @@ func _ready() -> void:
 
 	PopOutTimer = get_node("../%PopOutTimer")
 	OutTimer = get_node("%OutTimer")
-	var savedScore: Vector2 = SaveManagerRef.LoadScore(User.Username)
-	HighScore = int(savedScore.x)
-	HighestCombo = int(savedScore.y)
+	LoadLocalScores()
 	PopOutTimer.start(PopSpeed)
 	CounterSound2 = ResourceLoader.load("res://assets/audio/counter.wav")
 
@@ -200,7 +197,7 @@ func _own_led_material(counter: MeshInstance3D) -> StandardMaterial3D:
 
 
 ## Only writes to a TextMesh when the string actually changed - each assignment
-## re-tessellates the glyph mesh, and this runs for six labels every frame.
+## re-tessellates the glyph mesh, and this runs for five labels every frame.
 func _set_mesh_text(m: MeshInstance3D, value: String) -> void:
 	var tm := m.mesh as TextMesh
 	if tm.text != value:
@@ -225,7 +222,6 @@ func _process(delta: float) -> void:
 	_set_mesh_text(EarlyPopCounter, str(EarlyPops) + "/1")
 	_set_mesh_text(ScoreCounter, str(roundi(Score)))
 	_set_mesh_text(ComboCounter, "x" + str(ComboBonus))
-	_set_mesh_text(HighScoreMesh, "Highscore: " + str(HighScore))
 	_set_mesh_text(HighestComboMesh, "x" + str(HighestCombo))
 
 	_updateCounters(delta)
@@ -281,7 +277,7 @@ func _setOnFire(active: bool, add_cooldown: bool = false) -> void:
 	if active:
 		FireMeter = FIRE_METER_MAX
 	elif add_cooldown:
-		_timeSinceHit = -FIRE_LOSS_COOLDOWN
+		_fireTimer = -FIRE_LOSS_COOLDOWN
 	OnFireMesh.visible = active
 	OnFireChanged.emit(active)
 	if active:
@@ -322,7 +318,8 @@ func _physics_process(delta: float) -> void:
 			if IFrames <= 60 and IFrames > 0:
 				IFrames -= 1
 			_timeSinceHit += delta
-			if not OnFire and _timeSinceHit >= ON_FIRE_AFTER:
+			_fireTimer += delta
+			if not OnFire and _fireTimer >= ON_FIRE_AFTER:
 				_setOnFire(true)
 			if not _noHit30Done and _timeSinceHit >= 30.0:
 				_noHit30Done = true
@@ -332,11 +329,10 @@ func _physics_process(delta: float) -> void:
 		GameState.GameOver:
 			if not CoinsAdded:
 				CoinsAdded = true
-				print("Coin update called")
-				print(TotalCollectedCoins)
 				SteamManager.AddStat("coins_total", TotalCollectedCoins)
 				User.UpdateUserCurrency(TotalCollectedCoins)
 				TotalCollectedCoins = 0
+				SaveHighscore()
 
 	FinalScore = int(Score)
 	FinalScoreLabel.text = str(FinalScore)
@@ -408,6 +404,8 @@ func _on_up_swipe(Hole: int) -> void:
 
 
 func MoveMole(Hole: int) -> void:
+	if CurrentGameState != GameState.Playing:
+		return # swipes also arrive while using the menus
 	Move.play()
 	if Holes[Hole] != ChosenHole:
 		ChosenHole = Holes[Hole]
@@ -425,8 +423,23 @@ func PlaySoundDelayed() -> void:
 	scoreCounter.queue_free()
 
 
+func LoadLocalScores() -> void:
+	var savedScore: Vector2 = SaveManagerRef.LoadScore(User.Username)
+	HighScore = int(savedScore.x)
+	HighestCombo = int(savedScore.y)
+
+
+func SaveHighscore() -> void:
+	if int(Score) > HighScore:
+		HighScore = int(Score)
+		User.SetHighscore(HighScore)
+	SaveManagerRef.SaveScore(User.Username, HighScore, HighestCombo)
+	User.SubmitHighscore()
+
+
 func Restart() -> void:
 	_timeSinceHit = 0.0
+	_fireTimer = 0.0
 	_noHit30Done = false
 	_shinyAchDone = false
 	_scoreAchIdx = 0
@@ -434,12 +447,7 @@ func Restart() -> void:
 	Score = 0
 	Lives = 3
 	DangerTimer = 0
-	if FinalScore > HighScore:
-		HighScore = int(FinalScore)
-		User.SetHighscore(HighScore)
-	SaveManagerRef.SaveScore(User.Username, HighScore, HighestCombo)
-	var requestResult: int = User.HighscoreUpdateRequest()
-	print("Score sent to server.")
+	(get_node("../%Mallet") as Mallet).ResetSpeed()
 
 
 func _on_pop_out_timer_timeout() -> void:
@@ -463,10 +471,11 @@ func PopOut() -> void:
 
 
 func _on_out_timer_timeout() -> void:
-	if DangerTimer >= OutTooLongTime * 0.75 and CurrentGameState == GameState.Playing:
+	if CurrentGameState != GameState.Playing:
+		return # danger must not build up while paused
+	if DangerTimer >= OutTooLongTime * 0.75:
 		if not Down:
 			WarningIndicator.show()
-		print(str(DangerTimer) + " : " + str(OutTooLongTime))
 		emit_signal("OutTooLong", position)
 	else:
 		WarningIndicator.hide()
@@ -515,6 +524,7 @@ func PopDown() -> void:
 
 func GotHit() -> void:
 	_timeSinceHit = 0.0
+	_fireTimer = 0.0
 	_noHit30Done = false
 	_setOnFire(false, true)
 	OutTooLongTime = 1
@@ -564,7 +574,7 @@ func AnimateHealth() -> void:
 
 func AnimateScore() -> void:
 	var defaultScale := Vector3.ONE
-	var defaultPos := Vector3(0, 0, 0.01)
+	var defaultPos := Vector3(0, 0, 0.0325)
 	var defaultRot := Vector3.ZERO
 
 	var comboScale := Vector3(1.3, 1.3, 1.3)
@@ -586,7 +596,6 @@ func AnimateScore() -> void:
 func AnimateScoreCombo() -> void:
 	ComboBonus += 1
 	TotalCollectedCoins += 1
-	print("Within Mole Class: " + str(TotalCollectedCoins))
 	if ComboBonus == 25:
 		SteamManager.Unlock("ACH_COMBO_25")
 	elif ComboBonus == 50:

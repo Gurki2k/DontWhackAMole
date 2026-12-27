@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends GridContainer
 class_name SettingsMenu
 
 var ResOptions: OptionButton
@@ -45,14 +45,12 @@ func _ready() -> void:
 	ResArray.resize(4)
 	ResOptions = get_node("Resolution")
 	var optionIndex := 0
-	ResOptions.selected = 1
 	for key in Resolutions:
 		ResOptions.add_item(key)
-		if Resolutions[key] == get_window().size:
+		if Resolutions[key] == SaveManager.Resolution:
 			ResOptions.selected = optionIndex
 		optionIndex += 1
 	ResArray = Resolutions.values()
-	get_tree().root.content_scale_size = ResArray[1]
 
 	WinModeArray = []
 	WinModeArray.resize(2)
@@ -78,11 +76,13 @@ func _ready() -> void:
 
 
 func _on_resolution_item_selected(index: int) -> void:
-	get_tree().root.content_scale_size = ResArray[index]
+	SaveManager.Resolution = ResArray[index]
+	SaveManager.ApplyResolution()
 
 
 func _on_window_mode_item_selected(index: int) -> void:
 	get_window().mode = WinModeArray[index]
+	SaveManager.ApplyResolution()
 
 
 func _on_h_slider_value_changed(value: float) -> void:

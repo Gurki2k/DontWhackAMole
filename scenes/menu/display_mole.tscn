@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="fur"]
+albedo_color = Color(0.529412, 0.396078, 0.298039, 1)
+
+[sub_resource type="CapsuleMesh" id="body"]
+material = SubResource("fur")
+radius = 0.075
+height = 0.5
+
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.025
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="pupil"]
+material = SubResource("black")
+radius = 0.005
+height = 0.01
+
+[node name="DisplayMole" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("body")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0.2, 0.054)
+mesh = SubResource("eye")
+
+[node name="Pupil" type="MeshInstance3D" parent="Body/EyeLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.505, 0, 0, 0.0238)
+mesh = SubResource("pupil")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.2, 0.054)
+mesh = SubResource("eye")
+
+[node name="Pupil" type="MeshInstance3D" parent="Body/EyeRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.505, 0, 0, 0.0238)
+mesh = SubResource("pupil")
+
+[node name="HatMount" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235529, -0.00329876)

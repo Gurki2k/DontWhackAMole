@@ -1,8 +1,33 @@
 [gd_scene format=3 uid="uid://cxu0qmq3bmoer"]
 
+[ext_resource type="Material" path="res://assets/hats/materials/glasses_metal.tres" id="m_metal"]
+[ext_resource type="Material" path="res://assets/hats/materials/glasses_lens.tres" id="m_lens"]
 [ext_resource type="PackedScene" uid="uid://btwg68a184qj5" path="res://assets/hats/monocle_hat_1/glasses.glb" id="1_btw0j"]
 
 [node name="MonocleHat" type="Node3D" unique_id=1336876721]
 
 [node name="glasses" parent="." unique_id=817009031 instance=ExtResource("1_btw0j")]
 transform = Transform3D(-0.025, 0, 3.774895e-09, 0, 0.025, 0, -3.774895e-09, 0, -0.025, 0, -0.0266832, 0.08435264)
+
+[node name="Circle" parent="glasses" index="0"]
+surface_material_override/0 = ExtResource("m_lens")
+
+[node name="Circle_001" parent="glasses" index="1"]
+surface_material_override/0 = ExtResource("m_lens")
+
+[node name="Cube" parent="glasses" index="2"]
+surface_material_override/0 = ExtResource("m_metal")
+
+[node name="Cylinder" parent="glasses" index="3"]
+surface_material_override/0 = ExtResource("m_metal")
+
+[node name="Cylinder_001" parent="glasses" index="4"]
+surface_material_override/0 = ExtResource("m_metal")
+
+[node name="Plane" parent="glasses" index="5"]
+surface_material_override/0 = ExtResource("m_metal")
+
+[node name="Plane_001" parent="glasses" index="6"]
+surface_material_override/0 = ExtResource("m_metal")
+
+[editable path="glasses"]
