@@ -56,7 +56,7 @@ func LoadConfig() -> void:
 	var MusicVolume: float = config.get_value("Volume", "Music", 0.0)
 	var SFXVolume: float = config.get_value("Volume", "SFX", 0.0)
 
-	if not OS.has_feature("mobile"):
+	if OS.has_feature("pc"):
 		if WindowMode == "Windowed":
 			get_window().mode = Window.MODE_WINDOWED
 		elif WindowMode == "Fullscreen":
@@ -84,7 +84,7 @@ func LoadConfig() -> void:
 ## Window size when windowed, 3D sharpness when fullscreen.
 func ApplyResolution() -> void:
 	var window := get_window()
-	if window.mode == Window.MODE_WINDOWED and not OS.has_feature("mobile"):
+	if window.mode == Window.MODE_WINDOWED and OS.has_feature("pc"):
 		var room := Vector2(DisplayServer.screen_get_usable_rect(window.current_screen).size)
 		var fit := minf(1.0, minf(room.x / Resolution.x, room.y / Resolution.y))
 		var target := Vector2i(Vector2(Resolution) * fit)
