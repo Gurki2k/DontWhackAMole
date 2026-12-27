@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/hats/hat_lens.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/picture = 1
+shader_parameter/back = Color(0, 0.06, 0.02, 1)
+shader_parameter/front = Color(0.15, 1, 0.3, 1)
+shader_parameter/extra = Color(0.85, 1, 0.85, 1)

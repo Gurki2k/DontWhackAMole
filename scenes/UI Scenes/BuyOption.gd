@@ -10,7 +10,6 @@ func _ready() -> void:
 
 
 func _on_buy_pressed() -> void:
-	print("Buy request 1")
 	shopMenuRef.ConfirmBuyItem(BuyID)
 	call_deferred("queue_free")
 

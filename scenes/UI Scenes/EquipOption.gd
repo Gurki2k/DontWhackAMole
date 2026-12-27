@@ -10,7 +10,6 @@ func _ready() -> void:
 
 
 func _on_equip_pressed() -> void:
-	print("Buy request 1")
 	User.EquipHat(EquipID)
 	call_deferred("queue_free")
 

@@ -41,19 +41,19 @@ var CamMenuPos: Vector3
 var CamMenuRot: Vector3
 var CamShopPos: Vector3
 var CamShopRot: Vector3
+var CamShopFOV: float
 var RNG: RandomNumberGenerator
 var SaveManagerRef: Node
 var User: Node
 var MalletNode: Mallet
 var MoleNode: Mole
-var MainMenu: Control
+var Screen: ArcadeScreen
 var GameOverMenu: Control
-var PlayResume: Button
-var MenuButtons: PanelContainer
+var MenuButtons: MainMenu
 var HelpMenu: PanelContainer
 var SettingsMenu: PanelContainer
 var AccountMenu: PanelContainer
-var ShopVisible: PanelContainer
+var ShopVisible: Control
 var LoginScreen: Panel
 var RegistrationScreen: Panel
 var ComboCointTimer: Timer
@@ -62,14 +62,13 @@ var worldEnvironment: WorldEnvironment
 
 var PopOutTimer: Timer
 var PowerUpUI: MarginContainer
-var LeaderboardUI: MarginContainer
+var LeaderboardUI: Leaderboard
 
 var CoinScene: PackedScene
 var HeartScene: PackedScene
 var EarlyPopScene: PackedScene
-var Login: bool
-var Register: bool
 var CameraMoving: bool = false
+var _introTween: Tween
 
 var MenuJustPressed: bool
 
@@ -125,6 +124,7 @@ var LoginUIState: Dictionary
 var RegistrationUIState: Dictionary
 var HelpUIState: Dictionary
 var AccountUIState: Dictionary
+var ScoresUIState: Dictionary
 
 
 func _ready() -> void:
@@ -135,23 +135,22 @@ func _ready() -> void:
 	User.LoginInitialisation()
 	SaveManagerRef = get_tree().root.get_node("SaveManager")
 
-	LeaderboardUI = get_node("UI/Menu/%Leaderboard")
+	LeaderboardUI = get_node("%Leaderboard")
 
 	LoginScreen = get_node("%LoginScreen")
 	ShopVisible = get_node("%ShopMenu")
 	RegistrationScreen = get_node("%RegistrationScreen")
 
 	RNG = RandomNumberGenerator.new()
-	MenuButtons = get_node("%MenuButtons")
+	MenuButtons = get_node("%MainMenu")
 	AccountMenu = get_node("%AccountMenu")
 	HelpMenu = get_node("%HelpScreen")
 	SettingsMenu = get_node("%SettingsMenu")
-	MainMenu = get_node("%Menu")
+	Screen = get_node("%ArcadeScreen")
 	MainCam = get_node("Camera3D")
 	MalletNode = get_node("%Mallet")
 	MoleNode = get_node("%Mole")
 	GameOverMenu = get_node("%GameOver")
-	PlayResume = get_node("%PlayResume")
 	ComboCointTimer = get_node("%ComboCoinTimer")
 	PopOutTimer = get_node("%PopOutTimer")
 	_music = get_node("AudioStreamPlayer")
@@ -167,15 +166,25 @@ func _ready() -> void:
 	CamPlayRot = Vector3(-28.7, 0, 0)
 	CamPlayFOV = 55.0
 
-	CamMenuPos = Vector3(-3.25, 1.63, -9.841)  # old menu
-	CamMenuRot = Vector3(0, 90, 0)             # old menu
-	CamMenuFOV = 80.0
+	# move the MenuCamera node in the editor to reframe the menu
+	var menuCam: Camera3D = get_node("%MenuCamera")
+	CamMenuPos = menuCam.position
+	CamMenuRot = menuCam.rotation_degrees
+	CamMenuFOV = menuCam.fov
 
-	CamShopPos = Vector3(3.5, 1.5, -7.1)
-	CamShopRot = Vector3(0, -91.1, 0)
+	# same for the shop
+	var shopCam: Camera3D = get_node("%ShopCamera")
+	CamShopPos = shopCam.position
+	CamShopRot = shopCam.rotation_degrees
+	CamShopFOV = shopCam.fov
 
-	PlayResume.text = "Play"
-	MainCam.position = CamMenuPos
+	# opening shot: start on the whole cabinet, then push in to its screen
+	var introCam: Camera3D = get_node("%IntroCamera")
+	MainCam.transform = introCam.transform
+	MainCam.fov = introCam.fov
+	_introTween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_introTween.tween_property(MainCam, "transform", menuCam.transform, 1.4).set_delay(0.7)
+	_introTween.tween_property(MainCam, "fov", CamMenuFOV, 1.4).set_delay(0.7)
 
 	MoleNode.CurrentGameState = Mole.GameState.Paused
 
@@ -185,19 +194,22 @@ func _ready() -> void:
 	SaveManagerRef.PostTitleScreen = true
 	SaveManagerRef.LoadConfig()
 
-	MenuUIState = _ui_state(true, false, false, false, false, false, false, false, true)
+	MenuUIState = _ui_state(true, false, false, false, false, false, false, false, false)
 	PlayingUIState = _ui_state(false, false, false, false, false, false, true, false, false)
 	ShopUIState = _ui_state(false, false, false, false, false, false, false, true, false)
 	SettingsUIState = _ui_state(false, true, false, false, false, false, false, false, false)
 	LoginUIState = _ui_state(false, false, false, true, true, false, false, false, false)
 	RegistrationUIState = _ui_state(false, false, false, true, false, true, false, false, false)
-	HelpUIState = _ui_state(false, false, true, false, false, false, false, false, true)
+	HelpUIState = _ui_state(false, false, true, false, false, false, false, false, false)
 	AccountUIState = _ui_state(false, false, false, true, false, false, false, false, false)
+	ScoresUIState = _ui_state(false, false, false, false, false, false, false, false, true)
 	ToggleMenuVisibility(MenuUIState)
+	Screen.PowerOn(0.6)
 
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_released("menu"):
+	# B on a controller backs out of menus, but doesn't pause the game
+	if Input.is_action_just_released("menu") or (currentState != GameState.PLAYING and Input.is_action_just_released("ui_cancel")):
 		if not CameraMoving:
 			ToggleMenu()
 
@@ -305,6 +317,7 @@ func _on_clutch_dodge() -> void:
 
 
 func MoveCamera(Pos: Vector3, Rot: Vector3, CamFOV: float) -> void:
+	_introTween.kill()
 	CameraMoving = true
 	var MoveCam := get_tree().create_tween()
 	MoveCam.tween_property(MainCam, "position", Pos, MenuDelay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
@@ -359,16 +372,18 @@ func ToggleMenu() -> void:
 				MenuJustPressed = true
 				PopOutTimer.paused = false
 				MoleNode.CurrentGameState = Mole.GameState.Paused
+				MenuButtons.SetPaused(true)
 				MoveToMenuState(GameState.PAUSED)
 				await get_tree().create_timer(MenuDelay).timeout
-				MainMenu.show()
 				MenuJustPressed = false
 		GameState.PAUSED:
+			if not MenuButtons.visible:
+				ToggleMenuVisibility(MenuUIState)
+				return
 			ToggleMenuVisibility(PlayingUIState)
 			if not MenuJustPressed:
 				MenuJustPressed = true
 				MoveToMenuState(GameState.PLAYING)
-				MainMenu.hide()
 				await get_tree().create_timer(MenuDelay).timeout
 				PopOutTimer.paused = false
 				MoleNode.CurrentGameState = Mole.GameState.Playing
@@ -382,7 +397,6 @@ func ToggleMenu() -> void:
 				MoleNode.CurrentGameState = Mole.GameState.Paused
 				MoveToMenuState(GameState.MENU)
 				await get_tree().create_timer(MenuDelay).timeout
-				MainMenu.show()
 				MenuJustPressed = false
 
 
@@ -394,10 +408,11 @@ func MoveToMenuState(newState: GameState) -> void:
 			GameState.PLAYING:
 				MoveCamera(CamPlayPos, CamPlayRot, CamPlayFOV)
 			GameState.SHOP:
-				MoveCamera(CamShopPos, CamShopRot, CamMenuFOV)
+				MoveCamera(CamShopPos, CamShopRot, CamShopFOV)
 			GameState.PAUSED:
 				MoveCamera(CamMenuPos, CamMenuRot, CamMenuFOV)
 		currentState = newState
+		Screen.SetOn(newState == GameState.MENU or newState == GameState.PAUSED)
 
 
 func HandleGameOver(isGameOver: bool) -> void:
@@ -432,6 +447,32 @@ func ToggleMenuVisibility(state: Dictionary) -> void:
 	PowerUpUI.visible = state["PowerUpUIVisible"]
 	ShopVisible.visible = state["ShopVisible"]
 	LeaderboardUI.visible = state["LeaderboardVisible"]
+	(get_node("%ErrorPanel") as Control).hide()
+	Screen.ChangeChannel()
+	if not MenuButtons.visible:
+		_focusFirst()
+
+
+# so every page can be used with a controller or keyboard
+func _focusFirst() -> void:
+	for c: Control in Screen.screen.find_children("*", "Control"):
+		# focusing a text field would pop up the keyboard on a phone
+		if c.focus_mode == Control.FOCUS_ALL and c.is_visible_in_tree() and not (c is LineEdit and DisplayServer.is_touchscreen_available()):
+			c.grab_focus()
+			return
+
+
+func _on_menu_chosen(item: String) -> void:
+	match item:
+		"Play": _on_button_pressed()
+		"Shop": _on_shop_pressed()
+		"Scores", "Attract":
+			LeaderboardUI.Open(item == "Attract")
+			ToggleMenuVisibility(ScoresUIState)
+		"Help": _on_help_pressed()
+		"Account": _on_account_pressed()
+		"Settings": _on_settings_pressed()
+		"Exit": _on_exit_pressed()
 
 
 func _on_restart_pressed() -> void:
@@ -448,8 +489,7 @@ func _on_main_menu_pressed() -> void:
 	MoleNode.CurrentGameState = Mole.GameState.Paused
 	MoleNode.Restart()
 	GameOverMenu.hide()
-	MainMenu.show()
-	PlayResume.text = "Play"
+	MenuButtons.SetPaused(false)
 	ToggleMenuVisibility(MenuUIState)
 
 
@@ -458,7 +498,6 @@ func _on_shop_pressed() -> void:
 	User.GetUnlockedContentRequest()
 	MoleNode.CurrentGameState = Mole.GameState.Paused
 	GameOverMenu.hide()
-	MainMenu.show()
 	ToggleMenuVisibility(ShopUIState)
 
 
@@ -468,7 +507,6 @@ func _on_button_pressed() -> void:
 		MoleNode.Restart()
 		ComboCointTimer.start(RNG.randi_range(3, 6))
 		MoleNode.CurrentGameState = Mole.GameState.Playing
-	MainMenu.hide()
 	ComboCointTimer.start(RNG.randi_range(3, 6))
 	MoveToMenuState(GameState.PLAYING)
 	await get_tree().create_timer(MenuDelay + 1.0).timeout  # delay before gameplay resumes (default 1.5s)
@@ -515,70 +553,27 @@ func _on_exit_pressed() -> void:
 	get_tree().quit()
 
 
-func _on_unlocks_request_request_completed(result: int, responseCode: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	if responseCode == 200 or responseCode == 201:
-		print("Successfully bought!")
+func _on_unlocks_request_request_completed(_result: int, responseCode: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
+	User.OnUnlocksSaved(responseCode == 200 or responseCode == 201)
 
 
-func _on_unlocks_info_request_completed(result: int, responseCode: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	if responseCode == 200 or responseCode == 201:
-		var json := JSON.new()
-		json.parse(body.get_string_from_utf8())
-
-		var data: Dictionary = json.data if json.data is Dictionary else {}
-
-		var unlockDictionary: Variant = data.get("unlocks", {})
-		User.AccountCurrency = int(data.get("collected_coins", 0))
-
-		User.SetUnlocksDict(unlockDictionary)
-
-		print("unlocks print in unlocks request: " + str(unlockDictionary))
-
-		User.FinalBuyCheck()
+func _on_unlocks_info_request_completed(_result: int, responseCode: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if not User.LoggedIn or (responseCode != 200 and responseCode != 201):
+		User.OnUnlocksInfoFailed()
+		return
+	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
+	var data: Dictionary = response if response is Dictionary else {}
+	User.AccountCurrency = int(User.Num(data.get("collected_coins", 0)))
+	User.SetUnlocksDict(data.get("unlocks", {}))
+	User.FinalBuyCheck()
 
 
-func _on_currency_update_request_request_completed(result: int, responseCode: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	if responseCode == 200 or responseCode == 201:
-		print("curreny update attempted")
-	else:
-		print("failed")
+func _on_currency_update_request_request_completed(_result: int, _responseCode: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
+	User.OnCoinsSent()
 
 
-func _on_buy_attempt_request_completed(result: int, responseCode: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	if responseCode == 200 or responseCode == 201:
-		print("Buy request 4")
-		var json := JSON.new()
-		json.parse(body.get_string_from_utf8())
-
-		var data: Dictionary = json.data if json.data is Dictionary else {}
-
-		var unlockDictionary: Variant = data.get("unlocks", {})
-
-		User.SetUnlocksDict(unlockDictionary)
-		print("\n" + str(unlockDictionary) + "\n")
-		User.PurchasedItemUpdate(unlockDictionary)
-	else:
-		print(responseCode)
-
-
-func _on_get_highscore_request_completed(result: int, responseCode: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	if responseCode == 200 or responseCode == 201:
-		var json := JSON.new()
-		json.parse(body.get_string_from_utf8())
-
-		print("Raw JSON data " + str(json.data))
-		var highscores: Dictionary = json.data if json.data is Dictionary else {}
-		if User.LoggedIn:
-			# server sends a sorted array once you've submitted a score, but a
-			# freshly-registered user's `highscore` is still the scalar 0 from
-			# save-user - tolerate both (and missing).
-			var raw: Variant = highscores.get("highscore", 0)
-			var best := 0.0
-			if raw is Array:
-				best = float(raw[0]) if not (raw as Array).is_empty() else 0.0
-			elif raw is float or raw is int:
-				best = float(raw)
-			User.SetHighscore(best)
-			MoleNode.SetHighScore(int(best))
-	else:
-		print(responseCode)
+func _on_get_highscore_request_completed(_result: int, responseCode: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if User.LoggedIn and (responseCode == 200 or responseCode == 201):
+		var response: Variant = JSON.parse_string(body.get_string_from_utf8())
+		var data: Dictionary = response if response is Dictionary else {}
+		User.SetServerHighscore(User.BestScore(data.get("highscore", 0)))

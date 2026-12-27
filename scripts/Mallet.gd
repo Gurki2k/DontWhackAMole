@@ -16,10 +16,23 @@ var RNG: RandomNumberGenerator
 var Miss: AudioStreamPlayer3D
 var AboutToHit: AudioStreamPlayer
 var MoleHit: bool = false
-var MalletSlowSpeed: float = 0.3
-var MalletFastSpeed: float = 0.2
+const SLOW_SPEED := 0.3
+const FAST_SPEED := 0.2
+var MalletSlowSpeed: float = SLOW_SPEED
+var MalletFastSpeed: float = FAST_SPEED
 
 var LowLifeAmplifier: float = 0.0
+
+@export_group("Swing")
+## How far it cocks back before the slam.
+@export var windup := 0.6
+## Share of the swing spent on the slam itself. Smaller = snappier.
+@export_range(0.05, 0.9) var slam_part := 0.22
+## Head size on impact, springs back to normal.
+@export var squash := Vector3(0.65, 1.15, 1.3)
+
+@onready var _tool: Node3D = $bonktool
+@onready var _toolScale: Vector3 = _tool.scale
 
 
 func _ready() -> void:
@@ -45,6 +58,12 @@ func _ready() -> void:
 	}
 	HoleIndex = randi_range(0, 3)
 	NextHit = Holes[HoleIndex]
+
+
+## Every new run starts from the base speed.
+func ResetSpeed() -> void:
+	MalletSlowSpeed = SLOW_SPEED
+	MalletFastSpeed = FAST_SPEED
 
 
 func _process(delta: float) -> void:
@@ -87,7 +106,6 @@ func _on_mole_out_too_long(playerPosition: Vector3) -> void:
 
 
 func _on_area_entered(area: Area3D) -> void:
-	Miss.play()
 	MoleHit = false
 
 
@@ -95,18 +113,37 @@ func MoveMallet(toLocation: Vector3) -> void:
 	MalletCollider.disabled = true
 	# node-bound tween (not get_tree()) so it freezes with the node during a Hitstop
 	var velTween := create_tween()
-	velTween.tween_property(self, "position", Vector3(toLocation.x - 0.35, position.y, toLocation.z), MalletFastSpeed).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	var target := Vector3(toLocation.x - 0.35, position.y, toLocation.z)
+	if toLocation == StartPosition:
+		velTween.tween_property(self, "position", target, MalletFastSpeed).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	else:
+		# over the hole before the slam starts
+		velTween.tween_property(self, "position", target, MalletFastSpeed * (1.0 - slam_part)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await get_tree().create_timer(MalletFastSpeed).timeout
 	MalletCollider.disabled = false
 
 
 func Hit() -> void:
-	await get_tree().create_timer(0.1).timeout
-	ScreenShake()
+	# cocks back, then slams down exactly when the hit counts
 	var velTween := create_tween()
-	velTween.tween_property(self, "rotation", Vector3(rotation.x, rotation.y, rotation.z - 1.4), MalletFastSpeed).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	velTween.tween_property(self, "rotation", Vector3(0, 0, windup), MalletFastSpeed * (1.0 - slam_part)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	velTween.tween_property(self, "rotation", Vector3(0, 0, -1.4), MalletFastSpeed * slam_part).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	velTween.tween_callback(_land)
+	# rattles on the cabinet
+	velTween.tween_property(self, "rotation", Vector3(0, 0, -1.12), 0.035).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	velTween.tween_property(self, "rotation", Vector3(0, 0, -1.4), 0.035).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	velTween.tween_property(self, "rotation", Vector3(0, 0, 0), MalletSlowSpeed).set_trans(Tween.TRANS_SINE).set_trans(Tween.TRANS_BACK)
 	HasHit = true
+	# started early by the speaker delay, so it is heard on the landing
+	var smack := create_tween()
+	smack.tween_interval(maxf(MalletFastSpeed - minf(AudioServer.get_output_latency(), 0.06), 0.01))
+	smack.tween_callback(Miss.play)
+
+
+func _land() -> void:
+	ScreenShake()
+	_tool.scale = _toolScale * squash
+	create_tween().tween_property(_tool, "scale", _toolScale, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 
 ## Freeze-frame the mallet (and its swing) for a beat without touching global

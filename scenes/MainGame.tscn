@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://damhd4mphvtpy"]
 
+[ext_resource type="PackedScene" path="res://scenes/RetroFilter.tscn" id="retro"]
+[ext_resource type="Theme" path="res://buttons/ArcadeTheme.tres" id="arcade"]
+[ext_resource type="Material" path="res://assets/WorldTextBlue.tres" id="textblue"]
+[ext_resource type="PackedScene" path="res://scenes/menu/screen_background.tscn" id="m_bg"]
+[ext_resource type="PackedScene" path="res://scenes/menu/main_menu.tscn" id="m_menu"]
+[ext_resource type="PackedScene" path="res://scenes/menu/high_scores.tscn" id="m_scores"]
+[ext_resource type="PackedScene" path="res://scenes/menu/arcade_screen.tscn" id="m_screen"]
 [ext_resource type="Script" uid="uid://b1tbdeq3jr7qr" path="res://scripts/Game.gd" id="1_7dit6"]
 [ext_resource type="PackedScene" uid="uid://t4m0b16vwc43" path="res://scenes/NewWHACKmachine.tscn" id="2_3ylu7"]
 [ext_resource type="Texture2D" uid="uid://b7dvwsg33qwlr" path="res://assets/ArcadeSide.png" id="3_3a1g5"]
 [ext_resource type="FontFile" uid="uid://b13ly217y6e0l" path="res://assets/CutItOut-Regular.otf" id="4_keded"]
-[ext_resource type="Material" uid="uid://0sw35lpb5ar6" path="res://assets/WhackAMoleText.tres" id="5_uicb5"]
 [ext_resource type="Material" uid="uid://dwno6fw6jlhlx" path="res://assets/screenmat.tres" id="6_8mjb7"]
 [ext_resource type="Material" uid="uid://b1lt464xj8qrb" path="res://assets/RedLED.tres" id="7_ldoth"]
 [ext_resource type="Script" uid="uid://cr7c6y6qmr88s" path="res://scripts/HoleMiss.gd" id="8_dxwf0"]
@@ -33,15 +39,12 @@
 [ext_resource type="Script" uid="uid://dihnfp8wo2db1" path="res://scripts/DebugInfoUI.gd" id="21_bttn8"]
 [ext_resource type="Texture2D" uid="uid://bm6hsmrfvbovm" path="res://assets/textures/fire_frame21.png" id="21_okn0e"]
 [ext_resource type="Texture2D" uid="uid://bi8ao2suef42v" path="res://assets/textures/fire_frame22.png" id="22_a6jj6"]
-[ext_resource type="Theme" uid="uid://c6q2wfkhoat1u" path="res://buttons/MainTheme.tres" id="22_hwvbv"]
 [ext_resource type="Script" uid="uid://cmx84ye6vtbji" path="res://scripts/LoginScreen.gd" id="22_nrd7c"]
 [ext_resource type="Script" uid="uid://cm12e5j1pvnqv" path="res://scripts/Registration.gd" id="23_np4li"]
 [ext_resource type="Texture2D" uid="uid://dtnkxbs2p7qku" path="res://assets/textures/fire_frame23.png" id="23_tw428"]
 [ext_resource type="Script" uid="uid://dqo1t3jyob3wm" path="res://scripts/SettingsMenu.gd" id="23_u3q7w"]
 [ext_resource type="Script" uid="uid://bbf2823f1ohyn" path="res://scripts/Mallet.gd" id="24_dcgg1"]
 [ext_resource type="Texture2D" uid="uid://bc0st15hq55ia" path="res://assets/textures/fire_frame24.png" id="24_n0vjg"]
-[ext_resource type="Script" uid="uid://rcnwc7cylpeo" path="res://scripts/Leaderboard.gd" id="24_qg2xs"]
-[ext_resource type="PackedScene" uid="uid://b4mkxv7pasvru" path="res://scenes/LeaderboardScoreObject.tscn" id="25_ngwty"]
 [ext_resource type="PackedScene" uid="uid://dhi4ncleocqmc" path="res://scenes/Mallet.tscn" id="25_vvumv"]
 [ext_resource type="Texture2D" uid="uid://ckkruu6r76tph" path="res://assets/textures/fire_frame25.png" id="25_wsf2b"]
 [ext_resource type="Texture2D" uid="uid://fybxtxewqh5q" path="res://assets/textures/fire_frame26.png" id="26_donf1"]
@@ -49,7 +52,6 @@
 [ext_resource type="Texture2D" uid="uid://r4uw8sfv3gi2" path="res://assets/textures/fire_frame27.png" id="27_38cp6"]
 [ext_resource type="Material" uid="uid://bs4eugrvso8w8" path="res://assets/carpet/ArcadeCarpet.tres" id="27_lglfh"]
 [ext_resource type="PackedScene" uid="uid://uwyq7k4w8c1m" path="res://scenes/arcademachine.tscn" id="27_r22r8"]
-[ext_resource type="Texture2D" uid="uid://c41qrgte87t1l" path="res://assets/screenbg.png" id="28_0p3hs"]
 [ext_resource type="Texture2D" uid="uid://b1jcgw057bi27" path="res://assets/textures/fire_frame28.png" id="28_bsmgr"]
 [ext_resource type="Material" uid="uid://bm6n35pmav7xy" path="res://assets/walltextures/WallMat.tres" id="29_04ar7"]
 [ext_resource type="AudioStream" uid="uid://bogvl8jk6vemw" path="res://assets/audio/abouttohit2.0.wav" id="29_8xud1"]
@@ -66,35 +68,52 @@
 [ext_resource type="Texture2D" uid="uid://klbi02nxylim" path="res://assets/textures/fire_frame6.png" id="33_26xgh"]
 [ext_resource type="Texture2D" uid="uid://cqtmikmcp7q8l" path="res://assets/textures/fire_frame7.png" id="34_tljyl"]
 [ext_resource type="Texture2D" uid="uid://b3dys2ex22t6" path="res://assets/textures/fire_frame8.png" id="35_f28ts"]
-[ext_resource type="Texture2D" uid="uid://cipvq5wdnsqcd" path="res://assets/UI/ShoppingcartIcon-lightgrey.png" id="35_kk8sj"]
 [ext_resource type="Texture2D" uid="uid://qhbf0ufojqqh" path="res://assets/textures/fire_frame9.png" id="36_5mpi8"]
 [ext_resource type="Texture2D" uid="uid://dagxnsdi17i84" path="res://assets/textures/fire_frame10.png" id="37_t27fx"]
 [ext_resource type="PackedScene" uid="uid://bwuyqs3i552o3" path="res://assets/stool/ArcadeStool.glb" id="37_uiokx"]
-[ext_resource type="Script" uid="uid://cbeimws3dv43k" path="res://scripts/ShopMenu.gd" id="40_bmvfs"]
+[ext_resource type="PackedScene" path="res://scenes/menu/shop.tscn" id="shop"]
 [ext_resource type="StyleBox" uid="uid://c457hr3hm5g5u" path="res://buttons/basebutton.tres" id="42_2q0o6"]
-[ext_resource type="Texture2D" uid="uid://wj73nwolj5b6" path="res://assets/UI/settings-gear-regular.png" id="43_ibvky"]
 [ext_resource type="Texture2D" uid="uid://dm1wl14bpkyv" path="res://assets/UI/early-pop.png" id="44_lwfxe"]
-[ext_resource type="Texture2D" uid="uid://dwosqvm5w30s8" path="res://assets/UI/settings-gear-pressed.png" id="44_shdha"]
 [ext_resource type="PackedScene" uid="uid://blpatshw8kfl5" path="res://scenes/EarlyPopUIDummy.tscn" id="45_v3tv0"]
-[ext_resource type="Texture2D" uid="uid://d113c65exvune" path="res://assets/UI/settings-gear-hovered.png" id="45_xelq4"]
-[ext_resource type="Texture2D" uid="uid://dth5mxv5qb836" path="res://assets/UI/settings-gear-disabled.png" id="46_y74xj"]
 [ext_resource type="Texture2D" uid="uid://b8rjtvbt5wthr" path="res://assets/UI/crappyarrow.png" id="48_ya63d"]
 [ext_resource type="Texture2D" uid="uid://bkrbhjsbns6ps" path="res://assets/UI/crappyarrow-disabled.png" id="49_lnuns"]
 [ext_resource type="VoxelGIData" uid="uid://bjtpx8v7skpdt" path="res://data/MainGame.VoxelGI_data.res" id="52_7njlm"]
+[ext_resource type="Material" path="res://assets/arcademachine/looks/0_minimum.tres" id="look0"]
+[ext_resource type="Material" path="res://assets/arcademachine/looks/1_showroom.tres" id="look1"]
+[ext_resource type="Material" path="res://assets/arcademachine/looks/2_neon.tres" id="look2"]
+[ext_resource type="Material" path="res://assets/arcademachine/looks/3_old_arcade.tres" id="look3"]
+[ext_resource type="Material" path="res://assets/arcademachine/looks/4_everything.tres" id="look4"]
+[ext_resource type="Material" path="res://assets/arcademachine/looks/5_blacklight.tres" id="look5"]
+[ext_resource type="Script" path="res://scripts/CabinetLook.gd" id="cablook"]
+[ext_resource type="Material" path="res://assets/arcademachine/game_screen.tres" id="gamescreen"]
+[ext_resource type="Shader" path="res://assets/shaders/game_glass.gdshader" id="gameglass"]
+
+[sub_resource type="StyleBoxEmpty" id="nothing"]
+
+[sub_resource type="StyleBoxFlat" id="error_box"]
+bg_color = Color(0.8, 0.08, 0.14, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.04, 0.05, 0.22, 1)
+anti_aliasing = false
 
 [sub_resource type="BoxMesh" id="BoxMesh_4lm6s"]
 material = ExtResource("6_8mjb7")
 size = Vector3(0.515, 0.515, 0.065)
 
 [sub_resource type="TextMesh" id="TextMesh_3f010"]
-material = ExtResource("5_uicb5")
+material = ExtResource("textblue")
 text = "Combo:"
 font = ExtResource("4_keded")
+depth = 0.005
 
 [sub_resource type="TextMesh" id="TextMesh_rqqt5"]
 material = ExtResource("7_ldoth")
 text = "x1"
 font = ExtResource("4_keded")
+depth = 0.005
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etg6h"]
 albedo_texture = ExtResource("3_3a1g5")
@@ -107,16 +126,18 @@ material = SubResource("StandardMaterial3D_etg6h")
 size = Vector3(0.6, 0.6, 0.14)
 
 [sub_resource type="TextMesh" id="TextMesh_lgujk"]
-material = ExtResource("5_uicb5")
+material = ExtResource("textblue")
 text = "Highest: "
 font = ExtResource("4_keded")
 font_size = 8
+depth = 0.005
 
 [sub_resource type="TextMesh" id="TextMesh_022s1"]
 material = ExtResource("7_ldoth")
 text = "x1"
 font = ExtResource("4_keded")
 font_size = 8
+depth = 0.005
 
 [sub_resource type="BoxMesh" id="BoxMesh_2xuof"]
 material = ExtResource("6_8mjb7")
@@ -126,16 +147,21 @@ size = Vector3(0.59, 0.2, 0.05)
 material = ExtResource("7_ldoth")
 text = "3"
 font = ExtResource("4_keded")
+font_size = 23
+depth = 0.005
 
 [sub_resource type="TextMesh" id="TextMesh_q3gto"]
-material = ExtResource("5_uicb5")
+material = ExtResource("textblue")
 text = "Lives: "
 font = ExtResource("4_keded")
+depth = 0.005
 
 [sub_resource type="TextMesh" id="TextMesh_0mb6q"]
 material = ExtResource("7_ldoth")
 text = "12345678"
 font = ExtResource("4_keded")
+font_size = 23
+depth = 0.005
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_pjrjj"]
 frames = 45
@@ -241,9 +267,10 @@ material = SubResource("StandardMaterial3D_wa63f")
 size = Vector2(0.855, 0.235)
 
 [sub_resource type="TextMesh" id="TextMesh_8o3ij"]
-material = ExtResource("5_uicb5")
+material = ExtResource("textblue")
 text = "Score: "
 font = ExtResource("4_keded")
+depth = 0.005
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_uq8xj"]
 height = 0.298209
@@ -648,28 +675,6 @@ next_pass = SubResource("ShaderMaterial_qqp4g")
 albedo_color = Color(0.152941, 0.152941, 0.152941, 1)
 roughness = 0.14
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wu8vm"]
-albedo_texture = ExtResource("28_0p3hs")
-emission_enabled = true
-emission = Color(0.08, 0, 1.5, 1)
-emission_energy_multiplier = 0.23
-backlight_enabled = true
-backlight = Color(0.25098, 0, 1, 1)
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_offset = Vector3(0.38, -0.49, -0.505)
-uv1_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_4q6j0"]
-material = SubResource("StandardMaterial3D_wu8vm")
-size = Vector3(2.19, 1.935, 1.955)
-
-[sub_resource type="TextMesh" id="TextMesh_ld7fd"]
-material = ExtResource("7_ldoth")
-text = "Highscore: "
-font = ExtResource("4_keded")
-font_size = 8
-horizontal_alignment = 0
-
 [sub_resource type="BoxMesh" id="BoxMesh_31shi"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_dsinm"]
@@ -695,28 +700,15 @@ ao_enabled = true
 material = SubResource("StandardMaterial3D_v0ebq")
 size = Vector2(50, 50)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu60a"]
-bg_color = Color(0.74902, 0.133333, 0.133333, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1s0ka"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iyu64"]
-bg_color = Color(0.0980392, 0.305882, 0.74902, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 1, 0.6)
-shadow_size = 10
-shadow_offset = Vector2(10, 10)
-
 [sub_resource type="TextMesh" id="TextMesh_h7it4"]
-material = ExtResource("5_uicb5")
+material = ExtResource("textblue")
 text = "0/1"
 font = ExtResource("4_keded")
 font_size = 10
-depth = 0.015
+depth = 0.005
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pebsn"]
 transparency = 1
@@ -726,11 +718,34 @@ albedo_texture = ExtResource("44_lwfxe")
 material = SubResource("StandardMaterial3D_pebsn")
 size = Vector2(0.4, 0.4)
 
+[sub_resource type="ShaderMaterial" id="glassmat"]
+render_priority = 1
+shader = ExtResource("gameglass")
+
+[sub_resource type="QuadMesh" id="glassquad"]
+material = SubResource("glassmat")
+size = Vector2(0.754, 0.684)
+
 [node name="Node3D" type="Node3D" unique_id=1921857923]
 script = ExtResource("1_7dit6")
 
 [node name="NewWhackMachine" parent="." unique_id=1588840910 instance=ExtResource("2_3ylu7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.572)
+
+[node name="ScreenGlass" type="MeshInstance3D" parent="NewWhackMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.685, -0.455)
+cast_shadow = 0
+mesh = SubResource("glassquad")
+
+[node name="CabinetLook" type="Node" parent="NewWhackMachine" node_paths=PackedStringArray("mole", "cabinet", "screen", "glass")]
+script = ExtResource("cablook")
+look = ExtResource("look4")
+mole = NodePath("../../Mole")
+cabinet = NodePath("../BetterArcadeMachine-4_holes/Cube")
+screen = NodePath("../Screen")
+glass = NodePath("../ScreenGlass")
+screen_look = ExtResource("gamescreen")
+try_looks = Array[Material]([ExtResource("look0"), ExtResource("look1"), ExtResource("look2"), ExtResource("look3"), ExtResource("look4"), ExtResource("look5")])
 
 [node name="ComboBonus" type="Node3D" parent="NewWhackMachine" unique_id=1746892562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.897, 2.17, -0.283)
@@ -741,7 +756,7 @@ mesh = SubResource("BoxMesh_4lm6s")
 skeleton = NodePath("../Comboboard")
 
 [node name="ComboText" type="MeshInstance3D" parent="NewWhackMachine/ComboBonus" unique_id=1004002850]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -0.0251993, 0.0352244, -0.0607172)
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -0.0139493, 0.0352244, -0.04123164)
 mesh = SubResource("TextMesh_3f010")
 
 [node name="ComboCounter" type="MeshInstance3D" parent="NewWhackMachine/ComboBonus/ComboText" unique_id=1430018615]
@@ -755,12 +770,12 @@ visible = false
 mesh = SubResource("BoxMesh_u42rq")
 
 [node name="HighestComboText" type="MeshInstance3D" parent="NewWhackMachine/ComboBonus" unique_id=241335781]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -0.0876902, -0.277, -0.0401999)
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -0.0764402, -0.277, -0.02071434)
 mesh = SubResource("TextMesh_lgujk")
 
 [node name="HighestCombo" type="MeshInstance3D" parent="NewWhackMachine/ComboBonus/HighestComboText" unique_id=45407811]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193331, 0, 1.0252e-05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193331, 0, 1.025e-05)
 mesh = SubResource("TextMesh_022s1")
 
 [node name="Lives" type="Node3D" parent="NewWhackMachine" unique_id=1099713425]
@@ -773,11 +788,11 @@ metadata/_edit_group_ = true
 
 [node name="LivesCounter" type="MeshInstance3D" parent="NewWhackMachine/Lives/LivesBlock" unique_id=663441377]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0325)
 mesh = SubResource("TextMesh_5xp3d")
 
 [node name="LivesText" type="MeshInstance3D" parent="NewWhackMachine/Lives" unique_id=1241193962]
-transform = Transform3D(1, 2.66454e-14, 0, -1.86517e-14, 1, 2.08616e-07, 1.42109e-14, -2.08616e-07, 1, 0.04, 0.175, 0)
+transform = Transform3D(1, 2.66454e-14, 0, -1.86517e-14, 1, 2.08616e-07, 1.42109e-14, -2.08616e-07, 1, 0.04, 0.175, 0.0225)
 mesh = SubResource("TextMesh_q3gto")
 
 [node name="Score" type="Node3D" parent="NewWhackMachine" unique_id=1485130918]
@@ -789,17 +804,17 @@ metadata/_edit_group_ = true
 
 [node name="ScoreCounter" type="MeshInstance3D" parent="NewWhackMachine/Score/ScoreBlock" unique_id=730186165]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0325)
 mesh = SubResource("TextMesh_0mb6q")
 
 [node name="OnFireMesh" type="MeshInstance3D" parent="NewWhackMachine/Score/ScoreBlock/ScoreCounter" unique_id=1074365494]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 1.8284475e-15, 1.7763568e-15, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.018911362, 0.020000458)
+transform = Transform3D(1, 0, 1.8284475e-15, 1.7763568e-15, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.018911362, -0.0025)
 mesh = SubResource("PlaneMesh_r4u4h")
 skeleton = NodePath("../..")
 
 [node name="ScoreText" type="MeshInstance3D" parent="NewWhackMachine/Score" unique_id=714511576]
-transform = Transform3D(1, 1.77636e-15, -7.10543e-15, 0, 1, 1.49012e-08, -7.10543e-15, -1.49012e-08, 1, 0.04, 0.175, 0)
+transform = Transform3D(1, 1.77636e-15, -7.10543e-15, 0, 1, 1.49012e-08, -7.10543e-15, -1.49012e-08, 1, 0.04, 0.175, 0.0225)
 mesh = SubResource("TextMesh_8o3ij")
 
 [node name="CounterSound" type="AudioStreamPlayer3D" parent="NewWhackMachine/Score" unique_id=16198457]
@@ -924,6 +939,21 @@ current = true
 fov = 80.0
 script = ExtResource("17_6nx8f")
 
+[node name="MenuCamera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.01, 1.6127, -9.8316)
+fov = 50.0
+
+[node name="ShopCamera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-0.02792, -0.03837, -0.99887, 0.00000, 0.99926, -0.03839, 0.99961, -0.00107, -0.02790, 2.45, 1.2, -7.12)
+fov = 61.0
+
+[node name="IntroCamera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0, -0.258819, 0.965926, 0, 0.965926, 0.258819, -1, 0, 0, -2.4, 1.78, -9.8316)
+fov = 50.0
+
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" unique_id=417015360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.83248, 0)
 light_color = Color(1, 0.905, 0.81, 1)
@@ -1006,17 +1036,14 @@ surface_material_override/0 = null
 material_override = SubResource("StandardMaterial3D_pw1en")
 surface_material_override/0 = null
 
-[node name="ScreenWithBackground" type="MeshInstance3D" parent="MenuArcadeStack/MenuArcade/Screen" index="0" unique_id=875323702]
-mesh = SubResource("BoxMesh_4q6j0")
-
 [node name="ScreenFrame" parent="MenuArcadeStack/MenuArcade" index="2"]
 material_override = SubResource("StandardMaterial3D_pw1en")
 surface_material_override/0 = null
 
-[node name="Highscore" type="MeshInstance3D" parent="MenuArcadeStack/MenuArcade" unique_id=326801057]
+[node name="ArcadeScreen" parent="MenuArcadeStack/MenuArcade" node_paths=PackedStringArray("screen") instance=ExtResource("m_screen")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345985, 0.855432, -0.601629)
-mesh = SubResource("TextMesh_ld7fd")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1127, -0.586)
+screen = NodePath("../../../UI/Menu")
 
 [node name="ArcadeStool15" parent="MenuArcadeStack/MenuArcade" unique_id=1343056139 instance=ExtResource("37_uiokx")]
 transform = Transform3D(-1.31134e-08, 0, -0.3, 0, 0.3, 0, 0.3, 0, -1.31134e-08, 0.0837574, -0.5, 1.23557)
@@ -1168,86 +1195,41 @@ text = "IFrames"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1519714266]
 
-[node name="Menu" type="Control" parent="UI" unique_id=166296586]
+[node name="Menu" type="SubViewport" parent="UI" unique_id=166296586]
 unique_name_in_owner = true
-layout_mode = 3
+disable_3d = true
+gui_embed_subwindows = true
+size = Vector2i(1120, 960)
+render_target_update_mode = 4
+
+[node name="Background" parent="UI/Menu" instance=ExtResource("m_bg")]
+
+[node name="MainMenu" parent="UI/Menu" node_paths=PackedStringArray("mole") instance=ExtResource("m_menu")]
+unique_name_in_owner = true
+mole = NodePath("../../../Mole")
+
+[node name="Leaderboard" parent="UI/Menu" instance=ExtResource("m_scores")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Menu" type="MarginContainer" parent="UI/Menu" unique_id=952625702]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-metadata/_edit_group_ = true
-
-[node name="Menu" type="MarginContainer" parent="UI/Menu" unique_id=952625702]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -154.5
-offset_top = -166.0
-offset_right = 154.5
-offset_bottom = 166.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = ExtResource("22_hwvbv")
-
-[node name="MenuButtons" type="PanelContainer" parent="UI/Menu/Menu" unique_id=578027269]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-size_flags_vertical = 4
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/Menu/Menu/MenuButtons" unique_id=1833146227]
-layout_mode = 2
-
-[node name="MenuButtons" type="VBoxContainer" parent="UI/Menu/Menu/MenuButtons/MarginContainer" unique_id=923721465]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PlayResume" type="Button" parent="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons" unique_id=640232020]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(325, 0)
-layout_mode = 2
-text = "Play"
-
-[node name="Shop" type="Button" parent="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons" unique_id=1753069725]
-layout_mode = 2
-text = "Shop"
-icon = ExtResource("35_kk8sj")
-icon_alignment = 2
-expand_icon = true
-
-[node name="Help" type="Button" parent="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons" unique_id=1240929188]
-layout_mode = 2
-text = "Help"
-
-[node name="SettingsOG" type="Button" parent="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons" unique_id=2109862384]
-visible = false
-layout_mode = 2
-text = "Settings"
-
-[node name="Account" type="Button" parent="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons" unique_id=1083466539]
-layout_mode = 2
-text = "Account"
-
-[node name="Exit" type="Button" parent="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons" unique_id=564595143]
-layout_mode = 2
-text = "Exit"
+mouse_filter = 2
+theme = ExtResource("arcade")
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 40
 
 [node name="HelpScreen" type="PanelContainer" parent="UI/Menu/Menu" unique_id=846164988]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/Menu/Menu/HelpScreen" unique_id=502335776]
 layout_mode = 2
@@ -1255,102 +1237,116 @@ layout_mode = 2
 [node name="HelpScreen" type="VBoxContainer" parent="UI/Menu/Menu/HelpScreen/MarginContainer" unique_id=332404601]
 layout_mode = 2
 theme_override_constants/separation = 15
+alignment = 1
 
 [node name="Label" type="Label" parent="UI/Menu/Menu/HelpScreen/MarginContainer/HelpScreen" unique_id=1959890752]
 layout_mode = 2
-text = "How to Play"
+text = "HOW TO PLAY"
 horizontal_alignment = 1
+theme_type_variation = &"Title"
 
 [node name="TextureRect" type="TextureRect" parent="UI/Menu/Menu/HelpScreen/MarginContainer/HelpScreen" unique_id=1993123912]
 layout_mode = 2
 texture = ExtResource("20_b5hly")
-expand_mode = 5
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(0, 400)
 
 [node name="Label2" type="Label" parent="UI/Menu/Menu/HelpScreen/MarginContainer/HelpScreen" unique_id=758760387]
+custom_minimum_size = Vector2(900, 0)
 layout_mode = 2
-text = "You're the mole. Pick a hole. 
-You'll pop out sometimes but don't stay out too long, 
-or the hammer gets you!"
+text = "You're the mole. Pick a hole.
+You'll pop out sometimes but don't stay out too long, or the hammer gets you!"
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="BackHelp" type="Button" parent="UI/Menu/Menu/HelpScreen/MarginContainer/HelpScreen" unique_id=68489940]
 layout_mode = 2
-text = "Back"
+text = "BACK"
+custom_minimum_size = Vector2(360, 88)
+size_flags_horizontal = 4
 
 [node name="SettingsMenu" type="PanelContainer" parent="UI/Menu/Menu" unique_id=2021444175]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-size_flags_vertical = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/Menu/Menu/SettingsMenu" unique_id=1351692989]
+[node name="MarginContainer" type="VBoxContainer" parent="UI/Menu/Menu/SettingsMenu" unique_id=1351692989]
 layout_mode = 2
+theme_override_constants/separation = 46
+alignment = 1
 
-[node name="SettingsMenu" type="VBoxContainer" parent="UI/Menu/Menu/SettingsMenu/MarginContainer" unique_id=967697747]
+[node name="Title" type="Label" parent="UI/Menu/Menu/SettingsMenu/MarginContainer"]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/separation = 10
+theme_type_variation = &"Title"
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="SettingsMenu" type="GridContainer" parent="UI/Menu/Menu/SettingsMenu/MarginContainer" unique_id=967697747]
+layout_mode = 2
 script = ExtResource("23_u3q7w")
+columns = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 34
 
 [node name="WindowModeLabel" type="Label" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=427457339]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
 text = "Window Mode"
-horizontal_alignment = 1
+size_flags_horizontal = 3
 
 [node name="WindowMode" type="OptionButton" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=1103858524]
-custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 allow_reselect = true
+custom_minimum_size = Vector2(480, 88)
 
 [node name="ResolutionLabel" type="Label" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=785948764]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
 text = "Resolution"
-horizontal_alignment = 1
+size_flags_horizontal = 3
 
 [node name="Resolution" type="OptionButton" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=934113680]
-custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+custom_minimum_size = Vector2(480, 88)
 
 [node name="MasterVolume" type="Label" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=2000602764]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
 text = "Master Volume"
-horizontal_alignment = 1
+size_flags_horizontal = 3
 
 [node name="MVSlider" type="HSlider" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=1088360153]
 layout_mode = 2
 min_value = -50.0
 max_value = 6.0
 value = -4.0
+custom_minimum_size = Vector2(480, 60)
 
 [node name="MusicVolume" type="Label" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=388053045]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
 text = "Music Volume"
-horizontal_alignment = 1
+size_flags_horizontal = 3
 
 [node name="MusicSlider" type="HSlider" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=1237794624]
 layout_mode = 2
 min_value = -50.0
 max_value = 6.0
+custom_minimum_size = Vector2(480, 60)
 
 [node name="SFXVolume" type="Label" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=1068912376]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
 text = "SFX Volume"
-horizontal_alignment = 1
+size_flags_horizontal = 3
 
 [node name="sfx" type="HSlider" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=2128398529]
 layout_mode = 2
 min_value = -50.0
 max_value = 6.0
+custom_minimum_size = Vector2(480, 60)
 
-[node name="SettingsBack" type="Button" parent="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" unique_id=1522300675]
-custom_minimum_size = Vector2(150, 75)
+[node name="SettingsBack" type="Button" parent="UI/Menu/Menu/SettingsMenu/MarginContainer" unique_id=1522300675]
 layout_mode = 2
-text = "Back"
+text = "BACK"
+custom_minimum_size = Vector2(360, 88)
+size_flags_horizontal = 4
 
 [node name="AccountMenu" type="PanelContainer" parent="UI/Menu/Menu" unique_id=94314622]
 unique_name_in_owner = true
@@ -1372,18 +1368,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 30
+offset_left = 100.0
+offset_right = -100.0
+alignment = 1
+theme_override_constants/separation = 22
 
 [node name="Label" type="Label" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login" unique_id=969922043]
 layout_mode = 2
-text = "Login"
+text = "LOGIN"
 horizontal_alignment = 1
+theme_type_variation = &"Title"
 
 [node name="Email" type="LineEdit" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login" unique_id=320769988]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Email"
 alignment = 1
+custom_minimum_size = Vector2(0, 80)
 
 [node name="Password" type="LineEdit" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login" unique_id=1686645843]
 unique_name_in_owner = true
@@ -1391,27 +1392,30 @@ layout_mode = 2
 placeholder_text = "Password"
 alignment = 1
 secret = true
+custom_minimum_size = Vector2(0, 80)
 
 [node name="LoginConfirm" type="Button" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login" unique_id=769851013]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Login"
+text = "LOGIN"
+custom_minimum_size = Vector2(0, 88)
 
 [node name="HSeparator" type="HSeparator" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login" unique_id=337229063]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 16)
+theme_override_styles/separator = SubResource("nothing")
 
 [node name="GoToRegPage" type="Button" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login" unique_id=1202918734]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "No Account?"
+text = "NO ACCOUNT?"
+custom_minimum_size = Vector2(0, 88)
 
 [node name="AsGuest" type="Button" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login" unique_id=666691047]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Play as Guest"
+text = "PLAY AS GUEST"
+custom_minimum_size = Vector2(0, 88)
 
 [node name="RegistrationScreen" type="Panel" parent="UI/Menu/Menu/AccountMenu/MarginContainer" unique_id=2052533438]
 unique_name_in_owner = true
@@ -1426,43 +1430,57 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_left = 100.0
+offset_right = -100.0
+alignment = 1
+theme_override_constants/separation = 20
 
 [node name="Label" type="Label" parent="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen/Register" unique_id=1745993111]
 layout_mode = 2
-text = "Register"
+text = "REGISTER"
 horizontal_alignment = 1
+theme_type_variation = &"Title"
 
 [node name="UsernameReg" type="LineEdit" parent="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen/Register" unique_id=559691273]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Username"
+custom_minimum_size = Vector2(0, 80)
+alignment = 1
 
 [node name="EmailReg" type="LineEdit" parent="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen/Register" unique_id=1138343185]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Email"
+custom_minimum_size = Vector2(0, 80)
+alignment = 1
 
 [node name="PasswordReg" type="LineEdit" parent="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen/Register" unique_id=1480825090]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Password"
 secret = true
+custom_minimum_size = Vector2(0, 80)
+alignment = 1
 
 [node name="PasswordRegConfirm" type="LineEdit" parent="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen/Register" unique_id=1939732648]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Confirm Password"
 secret = true
+custom_minimum_size = Vector2(0, 80)
+alignment = 1
 
 [node name="RegisterConfirm" type="Button" parent="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen/Register" unique_id=2114835733]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Register"
+text = "REGISTER"
+custom_minimum_size = Vector2(0, 88)
 
 [node name="GoToLogin" type="Button" parent="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen/Register" unique_id=648346004]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Have an Account?"
+text = "HAVE AN ACCOUNT?"
+custom_minimum_size = Vector2(0, 88)
 
 [node name="LoggedInScreen" type="Panel" parent="UI/Menu/Menu/AccountMenu/MarginContainer" unique_id=637583879]
 unique_name_in_owner = true
@@ -1471,22 +1489,19 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoggedInScreen" unique_id=202354588]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -186.0
-offset_top = -166.0
-offset_right = 186.0
-offset_bottom = 166.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 34
+offset_left = 100.0
+offset_right = -100.0
+alignment = 1
 
 [node name="LoggedInUser" type="Label" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoggedInScreen/VBoxContainer" unique_id=86788161]
 layout_mode = 2
-text = "Logged in as:"
+text = "LOGGED IN AS"
 horizontal_alignment = 1
 
 [node name="UserLabel" type="Label" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoggedInScreen/VBoxContainer" unique_id=1929375265]
@@ -1495,134 +1510,46 @@ layout_mode = 2
 text = "User"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 72
+text_overrun_behavior = 3
 
 [node name="Logout" type="Button" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoggedInScreen/VBoxContainer" unique_id=1016062049]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Logout"
+text = "LOG OUT"
+custom_minimum_size = Vector2(0, 88)
 
 [node name="BackToMenu" type="Button" parent="UI/Menu/Menu/AccountMenu/MarginContainer/LoggedInScreen/VBoxContainer" unique_id=94251051]
 layout_mode = 2
-text = "Back to Menu"
+text = "BACK"
+custom_minimum_size = Vector2(0, 88)
 
-[node name="ShopMenu" type="PanelContainer" parent="UI/Menu/Menu" unique_id=2108071437]
+[node name="ShopMenu" parent="UI" node_paths=PackedStringArray("stall") instance=ExtResource("shop")]
 unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("22_hwvbv")
-script = ExtResource("40_bmvfs")
-
-[node name="ShopMenuContainer" type="MarginContainer" parent="UI/Menu/Menu/ShopMenu" unique_id=1202650464]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Menu/Menu/ShopMenu/ShopMenuContainer" unique_id=541809940]
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="Label" type="Label" parent="UI/Menu/Menu/ShopMenu/ShopMenuContainer/VBoxContainer" unique_id=1878030013]
-layout_mode = 2
-text = "SHOP"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="UserCoins" type="Label" parent="UI/Menu/Menu/ShopMenu/ShopMenuContainer/VBoxContainer" unique_id=1237574068]
-layout_mode = 2
-theme_override_font_sizes/font_size = 45
-text = "Coins: "
-
-[node name="ItemList" type="ItemList" parent="UI/Menu/Menu/ShopMenu/ShopMenuContainer/VBoxContainer" unique_id=1564867701]
-custom_minimum_size = Vector2(500, 250)
-layout_mode = 2
-size_flags_vertical = 3
-focus_mode = 0
-auto_width = true
-auto_height = true
-same_column_width = true
-icon_scale = 0.3
-
-[node name="BackToMenu" type="Button" parent="UI/Menu/Menu/ShopMenu/ShopMenuContainer/VBoxContainer" unique_id=650047202]
-layout_mode = 2
-text = "Back"
-
-[node name="CheckAccount" type="Timer" parent="UI/Menu/Menu/ShopMenu/ShopMenuContainer/VBoxContainer" unique_id=1085523934]
-autostart = true
-
-[node name="Leaderboard" type="MarginContainer" parent="UI/Menu" unique_id=1596660051]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 386.0
-grow_vertical = 2
-theme = ExtResource("22_hwvbv")
-script = ExtResource("24_qg2xs")
-
-[node name="PanelContainer" type="PanelContainer" parent="UI/Menu/Leaderboard" unique_id=1220147752]
-custom_minimum_size = Vector2(350, 0)
-layout_mode = 2
-size_flags_vertical = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Menu/Leaderboard/PanelContainer" unique_id=555275860]
-layout_mode = 2
-theme_override_constants/separation = 5
-
-[node name="Label" type="Label" parent="UI/Menu/Leaderboard/PanelContainer/VBoxContainer" unique_id=1359855319]
-layout_mode = 2
-theme_override_font_sizes/font_size = 41
-text = "Leaderboard"
-horizontal_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Menu/Leaderboard/PanelContainer/VBoxContainer" unique_id=1755199985]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="Label" type="Label" parent="UI/Menu/Leaderboard/PanelContainer/VBoxContainer/HBoxContainer" unique_id=594127500]
-layout_mode = 2
-theme_override_font_sizes/font_size = 35
-text = "User"
-
-[node name="Label2" type="Label" parent="UI/Menu/Leaderboard/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1123341976]
-layout_mode = 2
-theme_override_font_sizes/font_size = 35
-text = "Score"
-
-[node name="HSeparator" type="HSeparator" parent="UI/Menu/Leaderboard/PanelContainer/VBoxContainer" unique_id=1388209932]
-layout_mode = 2
-theme_override_constants/separation = 55
-
-[node name="ScoreList" type="VBoxContainer" parent="UI/Menu/Leaderboard/PanelContainer/VBoxContainer" unique_id=734977558]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 25
-
-[node name="MarginContainer" parent="UI/Menu/Leaderboard/PanelContainer/VBoxContainer/ScoreList" unique_id=552309025 instance=ExtResource("25_ngwty")]
-layout_mode = 2
-
-[node name="MarginContainer2" parent="UI/Menu/Leaderboard/PanelContainer/VBoxContainer/ScoreList" unique_id=1742469334 instance=ExtResource("25_ngwty")]
-layout_mode = 2
-
-[node name="UpdateLeaderboard" type="Timer" parent="UI/Menu/Leaderboard" unique_id=533094132]
-wait_time = 5.0
-autostart = true
+visible = false
+stall = NodePath("../../Node3D2/Shop")
 
 [node name="ErrorPanel" type="Panel" parent="UI/Menu" unique_id=2133999416]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -351.5
-offset_right = 351.5
-offset_bottom = 200.0
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = -124.0
+offset_right = -90.0
+offset_bottom = -24.0
 grow_horizontal = 2
-theme = ExtResource("22_hwvbv")
-theme_override_styles/panel = SubResource("StyleBoxFlat_wu60a")
+grow_vertical = 0
+theme = ExtResource("arcade")
+theme_override_styles/panel = SubResource("error_box")
+
+[node name="HideTimer" type="Timer" parent="UI/Menu/ErrorPanel"]
+wait_time = 5.0
+one_shot = true
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/Menu/ErrorPanel" unique_id=1184326116]
 layout_mode = 1
@@ -1637,124 +1564,60 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 size_flags_vertical = 1
-theme_override_font_sizes/font_size = 32
 text = "ERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERRORERROR"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+theme_override_font_sizes/font_size = 36
+theme_override_constants/line_spacing = -8
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/Menu" unique_id=1646397037]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -167.0
-offset_top = -167.0
-grow_horizontal = 0
-grow_vertical = 0
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/Menu/MarginContainer" unique_id=875882955]
-layout_mode = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
-
-[node name="PanelContainer" type="PanelContainer" parent="UI/Menu/MarginContainer/MarginContainer" unique_id=256798018]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_1s0ka")
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/Menu/MarginContainer/MarginContainer/PanelContainer" unique_id=1607385103]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="Panel" type="Panel" parent="UI/Menu/MarginContainer/MarginContainer/PanelContainer/MarginContainer" unique_id=207262560]
-layout_mode = 2
-theme_override_styles/panel = ExtResource("42_2q0o6")
-
-[node name="Settings" type="TextureButton" parent="UI/Menu/MarginContainer/MarginContainer/PanelContainer/MarginContainer" unique_id=866399968]
-custom_minimum_size = Vector2(75, 75)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture_normal = ExtResource("43_ibvky")
-texture_pressed = ExtResource("44_shdha")
-texture_hover = ExtResource("45_xelq4")
-texture_disabled = ExtResource("46_y74xj")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="GameOver" type="Control" parent="UI" unique_id=1059612937]
+[node name="GameOver" type="CenterContainer" parent="UI" unique_id=1059612937]
 unique_name_in_owner = true
 visible = false
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="Panel" type="Panel" parent="UI/GameOver" unique_id=1902764846]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -439.0
-offset_top = -209.0
-offset_right = 439.0
-offset_bottom = 209.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("22_hwvbv")
-theme_override_styles/panel = SubResource("StyleBoxFlat_iyu64")
+[node name="Panel" type="PanelContainer" parent="UI/GameOver" unique_id=1902764846]
+layout_mode = 2
+theme = ExtResource("arcade")
+theme_type_variation = &"Card"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver/Panel" unique_id=94203995]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -234.5
-offset_top = -146.0
-offset_right = 234.5
-offset_bottom = 146.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
+theme_override_constants/separation = 24
 
 [node name="Game Over" type="Label" parent="UI/GameOver/Panel/VBoxContainer" unique_id=316437333]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Game Over!"
+theme_type_variation = &"Title"
+text = "GAME OVER!"
 
 [node name="FinalScore" type="Label" parent="UI/GameOver/Panel/VBoxContainer" unique_id=32490318]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Final Score:"
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 96
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/GameOver/Panel/VBoxContainer" unique_id=665099134]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 32
 
 [node name="Main Menu" type="Button" parent="UI/GameOver/Panel/VBoxContainer/HBoxContainer" unique_id=1708759423]
-custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-text = "Main Menu"
+custom_minimum_size = Vector2(380, 88)
+text = "MAIN MENU"
 
 [node name="Restart" type="Button" parent="UI/GameOver/Panel/VBoxContainer/HBoxContainer" unique_id=1777758756]
-custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-text = "Restart"
+custom_minimum_size = Vector2(380, 88)
+text = "RESTART"
 
 [node name="GameplayUI" type="Control" parent="UI" unique_id=1893175184]
 layout_mode = 3
@@ -1820,12 +1683,10 @@ use_threads = true
 unique_name_in_owner = true
 use_threads = true
 
-[node name="LeaderboardRequest" type="HTTPRequest" parent="UI" unique_id=1751747115]
-unique_name_in_owner = true
-use_threads = true
-
 [node name="GetHighscore" type="HTTPRequest" parent="UI" unique_id=278986140]
 use_threads = true
+
+[node name="RetroFilter" parent="." instance=ExtResource("retro")]
 
 [node name="IntroTransition" type="CanvasLayer" parent="." unique_id=1908526491]
 script = ExtResource("32_lacay")
@@ -1851,7 +1712,7 @@ transform = Transform3D(0.898695, -0.438575, 1.91707e-08, 0, -4.37114e-08, -1, 0
 
 [node name="EarlyPopCounter" type="MeshInstance3D" parent="EarlyPopUI" unique_id=2039281753]
 unique_name_in_owner = true
-transform = Transform3D(0.993457, 2.05036e-08, -0.114209, 0.114209, -2.63549e-08, 0.993457, 7.69641e-08, -0.999998, -9.89781e-09, 0.126253, 0.011692, 0.044781)
+transform = Transform3D(0.993457, 2.05036e-08, -0.114209, 0.114209, -2.63549e-08, 0.993457, 7.69641e-08, -0.999998, -9.89781e-09, 0.125682, 0.01665928, 0.044781)
 mesh = SubResource("TextMesh_h7it4")
 skeleton = NodePath("../../EarlyUpUI")
 
@@ -1871,9 +1732,6 @@ use_threads = true
 
 [node name="CurrencyUpdateRequest" type="HTTPRequest" parent="." unique_id=1475460227]
 unique_name_in_owner = true
-use_threads = true
-
-[node name="BuyAttempt" type="HTTPRequest" parent="." unique_id=1649230116]
 use_threads = true
 
 [node name="UnlocksInfo" type="HTTPRequest" parent="." unique_id=1579447913]
@@ -1901,18 +1759,13 @@ shadow_enabled = true
 [connection signal="timeout" from="PopOutTimer" to="Mole" method="_on_pop_out_timer_timeout"]
 [connection signal="timeout" from="PopOutTimer" to="Mallet" method="_on_pop_out_timer_timeout"]
 [connection signal="timeout" from="ComboCoinTimer" to="." method="_on_combo_coin_timer_timeout"]
-[connection signal="pressed" from="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons/PlayResume" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons/Shop" to="." method="_on_shop_pressed"]
-[connection signal="pressed" from="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons/Help" to="." method="_on_help_pressed"]
-[connection signal="pressed" from="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons/Account" to="." method="_on_account_pressed"]
-[connection signal="pressed" from="UI/Menu/Menu/MenuButtons/MarginContainer/MenuButtons/Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="UI/Menu/Menu/HelpScreen/MarginContainer/HelpScreen/BackHelp" to="." method="_on_back_pressed"]
 [connection signal="item_selected" from="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu/WindowMode" to="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" method="_on_window_mode_item_selected"]
 [connection signal="item_selected" from="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu/Resolution" to="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" method="_on_resolution_item_selected"]
 [connection signal="value_changed" from="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu/MVSlider" to="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu/MusicSlider" to="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu/sfx" to="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu" method="_on_sfx_value_changed"]
-[connection signal="pressed" from="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsMenu/SettingsBack" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="UI/Menu/Menu/SettingsMenu/MarginContainer/SettingsBack" to="." method="_on_back_pressed"]
 [connection signal="text_changed" from="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login/Email" to="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen" method="_on_login_email_field_text_changed"]
 [connection signal="text_submitted" from="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login/Email" to="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen" method="_on_login_email_field_text_submitted"]
 [connection signal="text_changed" from="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen/Login/Password" to="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen" method="_on_login_password_field_text_changed"]
@@ -1932,25 +1785,22 @@ shadow_enabled = true
 [connection signal="pressed" from="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen/Register/GoToLogin" to="." method="_on_go_to_login_pressed"]
 [connection signal="pressed" from="UI/Menu/Menu/AccountMenu/MarginContainer/LoggedInScreen/VBoxContainer/Logout" to="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen" method="_on_logout_pressed"]
 [connection signal="pressed" from="UI/Menu/Menu/AccountMenu/MarginContainer/LoggedInScreen/VBoxContainer/BackToMenu" to="." method="_on_back_pressed"]
-[connection signal="item_clicked" from="UI/Menu/Menu/ShopMenu/ShopMenuContainer/VBoxContainer/ItemList" to="UI/Menu/Menu/ShopMenu" method="_on_item_list_item_clicked"]
-[connection signal="pressed" from="UI/Menu/Menu/ShopMenu/ShopMenuContainer/VBoxContainer/BackToMenu" to="." method="_on_back_pressed"]
-[connection signal="timeout" from="UI/Menu/Menu/ShopMenu/ShopMenuContainer/VBoxContainer/CheckAccount" to="UI/Menu/Menu/ShopMenu" method="_on_check_account_timeout"]
-[connection signal="timeout" from="UI/Menu/Leaderboard/UpdateLeaderboard" to="UI/Menu/Leaderboard" method="_on_update_leaderboard_timeout"]
-[connection signal="pressed" from="UI/Menu/MarginContainer/MarginContainer/PanelContainer/MarginContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="UI/GameOver/Panel/VBoxContainer/HBoxContainer/Main Menu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="UI/GameOver/Panel/VBoxContainer/HBoxContainer/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="UI/GameplayUI/Powerup/MarginContainer/PanelContainer/MarginContainer/UsePowerup" to="Mole" method="_on_use_powerup_pressed"]
 [connection signal="request_completed" from="UI/RegRequest" to="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen" method="_on_reg_request_request_completed"]
 [connection signal="request_completed" from="UI/LoginRequest" to="UI/Menu/Menu/AccountMenu/MarginContainer/LoginScreen" method="_on_login_request_request_completed"]
-[connection signal="request_completed" from="UI/LoginRequest" to="UI/Menu/Menu/AccountMenu/MarginContainer/RegistrationScreen" method="_on_login_request_request_completed"]
-[connection signal="request_completed" from="UI/LeaderboardRequest" to="UI/Menu/Leaderboard" method="_on_leaderboard_request_request_completed"]
 [connection signal="request_completed" from="UI/GetHighscore" to="." method="_on_get_highscore_request_completed"]
 [connection signal="request_completed" from="UnlocksRequest" to="." method="_on_unlocks_request_request_completed"]
 [connection signal="request_completed" from="CurrencyUpdateRequest" to="." method="_on_currency_update_request_request_completed"]
-[connection signal="request_completed" from="BuyAttempt" to="." method="_on_buy_attempt_request_completed"]
 [connection signal="request_completed" from="UnlocksInfo" to="." method="_on_unlocks_info_request_completed"]
+
+[connection signal="timeout" from="UI/Menu/ErrorPanel/HideTimer" to="UI/Menu/ErrorPanel" method="hide"]
+[connection signal="chosen" from="UI/Menu/MainMenu" to="." method="_on_menu_chosen"]
+[connection signal="closed" from="UI/Menu/Leaderboard" to="." method="_on_back_pressed"]
 
 [editable path="NewWhackMachine/Node3D4"]
 [editable path="NewWhackMachine/Node3D4/WoodenSign/woodenplank"]
 [editable path="Mole"]
 [editable path="MenuArcadeStack/MenuArcade"]
+[connection signal="back" from="UI/ShopMenu" to="." method="_on_back_pressed"]

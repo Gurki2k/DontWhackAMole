@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bs5b6rppntgip"]
 
+[ext_resource type="Material" path="res://assets/hats/materials/cat_fur.tres" id="m_fur"]
 [ext_resource type="PackedScene" uid="uid://c20q677js4l1u" path="res://assets/hats/cat_ears_hat_1/cat_ears.glb" id="1_ht58i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjlwh"]
@@ -47,3 +48,11 @@ mesh = SubResource("TextMesh_atteo")
 transform = Transform3D(0.950157, -0.311771, 0, 0.311771, 0.950157, 0, 0, 0, 1, 0.0539617, -0.07296116, 0.0636455)
 material_override = SubResource("StandardMaterial3D_kjlwh")
 mesh = SubResource("TextMesh_atteo")
+
+[node name="Plane" parent="cat_ears" index="0"]
+surface_material_override/0 = ExtResource("m_fur")
+
+[node name="Plane_001" parent="cat_ears" index="1"]
+surface_material_override/0 = ExtResource("m_fur")
+
+[editable path="cat_ears"]

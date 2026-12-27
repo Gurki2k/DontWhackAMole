@@ -9,7 +9,6 @@ func _ready() -> void:
 
 
 func _on_unequip_pressed() -> void:
-	print("Buy request 1")
 	User.UnequipHat()
 	call_deferred("queue_free")
 

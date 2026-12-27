@@ -203,4 +203,4 @@ func _dbg_ticket(hex: String) -> void:
 	if hex == "":
 		print("[Steam] ticket request failed / Steam not available")
 	else:
-		print("[Steam] got login ticket (%d hex chars): %s..." % [hex.length(), hex.substr(0, 32)])
+		print("[Steam] got login ticket (%d hex chars)" % hex.length())

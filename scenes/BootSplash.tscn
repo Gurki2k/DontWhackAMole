@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://c6kidicndc4vd"]
+[gd_scene format=3 uid="uid://c6kidicndc4vd"]
 
 [ext_resource type="Script" path="res://scripts/BootSplash.gd" id="1_cyy7e"]
 [ext_resource type="Theme" uid="uid://c6q2wfkhoat1u" path="res://buttons/MainTheme.tres" id="1_xdq3a"]
@@ -7,10 +7,114 @@
 [ext_resource type="Texture2D" uid="uid://ckx2bq4mvauqj" path="res://assets/cropped-Scattergood-Studios-Logo.png" id="5_de8xc"]
 [ext_resource type="Texture2D" uid="uid://duxox434kfhog" path="res://assets/Godot_icon.svg.png" id="6_qaypv"]
 
+[ext_resource type="Texture2D" uid="uid://cckif6n2vrmgf" path="res://assets/MadeUsing.png" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/RetroFilter.tscn" id="8"]
+[ext_resource type="Shader" path="res://assets/shaders/retro_filter.gdshader" id="10"]
+[ext_resource type="Theme" path="res://buttons/ArcadeTheme.tres" id="9"]
+
+[sub_resource type="ShaderMaterial" id="splash_filter"]
+shader = ExtResource("10")
+shader_parameter/color_steps = 48.0
+shader_parameter/grit = 0.0
+shader_parameter/brightness = 1.0
+
+[sub_resource type="Animation" id="intro"]
+resource_name = "intro"
+length = 3.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RetroFilter/Picture:material:shader_parameter/static_amt")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 1.9, 1.95, 2.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.0, 0.9, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FirstScreen:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.98),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SecondScreen:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.98),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="off"]
+resource_name = "switch_off"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RetroFilter/Picture:material:shader_parameter/power")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RetroFilter/Picture:material:shader_parameter/static_amt")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"intro": SubResource("intro"),
+&"switch_off": SubResource("off")
+}
+
+[sub_resource type="StyleBoxFlat" id="bar_bg"]
+bg_color = Color(0.04, 0.05, 0.22, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.96, 0.53, 0, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0, 0, 0, 0)
+anti_aliasing = false
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iu63b"]
 shader = ExtResource("2_p1un4")
 
 [node name="CanvasLayer" type="CanvasLayer"]
+layer = 20
 script = ExtResource("1_cyy7e")
 
 [node name="ColorRect" type="ColorRect" parent="."]
@@ -81,15 +185,80 @@ texture = ExtResource("6_qaypv")
 expand_mode = 5
 stretch_mode = 4
 
-[node name="BlackBox" type="ColorRect" parent="."]
-unique_name_in_owner = true
+[node name="SecondScreen" type="ColorRect" parent="."]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -497.0
-offset_top = -260.0
-offset_right = 552.0
-offset_bottom = 233.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="MadeUsing" type="TextureRect" parent="SecondScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Loading" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9")
 color = Color(0.0392157, 0.0392157, 0.0392157, 1)
+
+[node name="Label" type="Label" parent="Loading"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -700.0
+offset_top = -110.0
+offset_right = 700.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 72
+text = "LOADING"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Loading"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 10.0
+offset_right = 400.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("bar_bg")
+theme_override_styles/fill = SubResource("bar_fill")
+max_value = 1.0
+show_percentage = false
+
+[node name="RetroFilter" parent="." instance=ExtResource("8")]
+layer = 21
+
+[node name="Picture" parent="RetroFilter" index="0"]
+material = SubResource("splash_filter")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}
+
+[editable path="RetroFilter"]

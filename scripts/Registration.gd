@@ -1,288 +1,221 @@
 extends Panel
 class_name Registration
 
-var Username: String
-var RegistrationEmail: String
-var RegistrationPassword: String
-var RegistrationPasswordConfirmation: String
+## Never print responses here: they may hold the password.
+
+enum Step { IDLE, CREATE_ACCOUNT, SAVE_PROFILE }
+
 var NameInput: LineEdit
 var EmailInput: LineEdit
 var PasswordInput: LineEdit
 var ConfirmPasswordInput: LineEdit
-var LoginEmailInput: LineEdit
-var LoginPass: LineEdit
 var HTTPRequestNode: HTTPRequest
-var HTTPLoginRequest: HTTPRequest
 
 var ErrorPanel: Panel
-var LoginScreenPanel: Panel
-var LoggedInPage: Panel
 var ErrorMessage: Label
-var Logout: Button
-var Login: Button
+var LoginScreenPanel: LoginScreen
 var RegisterConfirm: Button
-var UserLabel: Label
 var User: Node
 
-var UIRef: Game
+var _step := Step.IDLE
+
+## What was checked on submit, so exactly that gets sent.
+var _username := ""
+var _email := ""
+var _password := ""
+
+## Email whose account exists but has no profile yet.
+var _accountEmail := ""
 
 const EMAIL_PATTERN := "^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$"
 const STRONG_PW_PATTERN := "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,}$"
-const USERNAME_PATTERN := "^[\\p{L}a-zA-Z0-9_-]{1,256}$"
-
-
-func _is_null_or_whitespace(s) -> bool:
-	return s == null or str(s).strip_edges() == ""
+const USERNAME_PATTERN := "^[\\p{L}a-zA-Z0-9_-]{1,24}$"
 
 
 func _regex_matches(pattern: String, subject: String) -> bool:
-	var re := RegEx.new()
-	re.compile(pattern)
-	return re.search(subject) != null
+	return RegEx.create_from_string(pattern).search(subject) != null
 
 
 func _ready() -> void:
-	LoggedInPage = get_node("%LoggedInScreen")
-	UserLabel = get_node("%UserLabel")
-	Logout = get_node("%Logout")
 	NameInput = get_node("%UsernameReg")
 	EmailInput = get_node("%EmailReg")
 	PasswordInput = get_node("%PasswordReg")
 	ConfirmPasswordInput = get_node("%PasswordRegConfirm")
 	HTTPRequestNode = get_node("%RegRequest")
-	HTTPLoginRequest = get_node("%LoginRequest")
 	LoginScreenPanel = get_node("%LoginScreen")
 	ErrorPanel = get_node("%ErrorPanel")
 	ErrorMessage = get_node("%ErrorMessage")
-
+	RegisterConfirm = get_node("%RegisterConfirm")
 	User = get_node("/root/LoggedInUser")
 
-	LoginEmailInput = get_node("%Email")
-	LoginPass = get_node("%Password")
 
-	Login = get_node("%LoginConfirm")
-	RegisterConfirm = get_node("%RegisterConfirm")
-	UIRef = get_parent().get_parent().get_parent().get_parent().get_parent().get_parent() as Game
-
-
-func _process(delta: float) -> void:
-	if NameInput.text == null or EmailInput.text == null or PasswordInput.text == null or ConfirmPasswordInput == null:
-		RegisterConfirm.disabled = true
+func _notification(what: int) -> void:
+	# don't leave typed passwords behind for the next person at the machine
+	if what == NOTIFICATION_VISIBILITY_CHANGED and is_node_ready() and not is_visible_in_tree():
+		_clearPasswordFields()
 
 
+#region FORM
 func _on_username_reg_text_changed(newText: String) -> void:
-	_validate_username(newText)
-
-
-func _on_username_reg_text_submitted(newText: String) -> void:
-	_validate_username(newText)
-
-
-func _validate_username(newText: String) -> void:
-	if UsernameFilter.contains_slur(newText):
-		ErrorMessage.text = "That username isn't allowed"
-		ErrorPanel.show()
-	elif not _regex_matches(USERNAME_PATTERN, newText):
-		ErrorMessage.text = "Username cannot containt special characters or be empty"
-		ErrorPanel.show()
+	var problem := UsernameProblem(newText)
+	if problem != "":
+		_showError(problem)
 	else:
-		Username = newText
 		ErrorPanel.hide()
 
 
-func _on_register_pressed() -> void:
-	# confirm registration button
-	if IsValidRegistration():
-		RegisterConfirm.disabled = true
-		CreateRegistration()
+func _on_username_reg_text_submitted(_newText: String) -> void:
+	EmailInput.grab_focus()
 
 
-func _on_password_reg_text_submitted(newText: String) -> void:
-	RegistrationPassword = newText
-	if IsValidRegistration():
-		CreateRegistration()
-	else:
-		ConfirmPasswordInput.grab_focus()
-
-
-func _on_password_reg_confirm_text_submitted(newText: String) -> void:
-	RegistrationPasswordConfirmation = newText
-	if IsValidRegistration():
-		CreateRegistration()
-	ConfirmPasswordInput.release_focus()
-
-
-func _on_email_reg_text_changed(newText: String) -> void:
-	RegistrationEmail = newText
+func _on_email_reg_text_changed(_newText: String) -> void:
 	ErrorPanel.hide()
 
 
-func _on_email_reg_text_submitted(newText: String) -> void:
-	RegistrationEmail = newText
-	if IsValidRegistration():
-		CreateRegistration()
+func _on_email_reg_text_submitted(_newText: String) -> void:
+	PasswordInput.grab_focus()
+
+
+func _on_password_reg_text_changed(_newText: String) -> void:
+	ErrorPanel.hide()
+
+
+func _on_password_reg_text_submitted(_newText: String) -> void:
 	ConfirmPasswordInput.grab_focus()
 
 
-func _on_password_reg_text_changed(newText: String) -> void:
-	RegistrationPassword = newText
+func _on_password_reg_confirm_text_changed(_newText: String) -> void:
 	ErrorPanel.hide()
 
 
-func _on_password_reg_confirm_text_changed(newText: String) -> void:
-	RegistrationPasswordConfirmation = newText
+func _on_password_reg_confirm_text_submitted(_newText: String) -> void:
+	Submit()
+
+
+func _on_register_pressed() -> void:
+	Submit()
+
+
+## "" when fine, otherwise the message to show.
+func UsernameProblem(username: String) -> String:
+	# "Guest" is what signed-out players are called
+	if username.to_lower() == "guest" or UsernameFilter.contains_slur(username):
+		return "That username isn't allowed"
+	if not _regex_matches(USERNAME_PATTERN, username):
+		return "Username must be 1-24 letters, numbers, - or _"
+	return ""
+
+
+func _formProblem() -> String:
+	var problem := UsernameProblem(NameInput.text)
+	if problem != "":
+		return problem
+	if not _regex_matches(EMAIL_PATTERN, EmailInput.text.strip_edges()):
+		return "Invalid Email"
+	if PasswordInput.text != ConfirmPasswordInput.text:
+		return "Passwords Must Match"
+	if not _regex_matches(STRONG_PW_PATTERN, PasswordInput.text):
+		return "Password must be at least 6 characters with an uppercase letter, a lowercase letter and a digit."
+	return ""
+#endregion
+
+
+#region REQUESTS
+func Submit() -> void:
+	if _step != Step.IDLE or User.LoggedIn:
+		return
+	var problem := _formProblem()
+	if problem != "":
+		_showError(problem)
+		return
+	_username = NameInput.text
+	_email = EmailInput.text.strip_edges()
+	_password = PasswordInput.text
 	ErrorPanel.hide()
-
-
-func IsStrongPassword(password: String) -> bool:
-	# Minimum 6 characters, at least one uppercase, one lowercase, and one digit
-	return _regex_matches(STRONG_PW_PATTERN, password)
-
-
-func IsValidRegistration() -> bool:
-	if IsValidEmail() and IsValidPassword() and IsValidUsername(Username):
-		return true
+	if _email == _accountEmail:
+		_saveProfile()
 	else:
-		return false
+		# username goes along so the server can check it before making the account
+		_send(Step.CREATE_ACCOUNT, "/create-user", UserRegCreditentials.create(_email, _password, true, _username).to_json())
 
 
-func IsValidPassword() -> bool:
-	if RegistrationPasswordConfirmation == RegistrationPassword:
-		if IsStrongPassword(RegistrationPasswordConfirmation):
-			return true
-		else:
-			ErrorMessage.text = "Password must be at least 6 characters with at least one uppercase letter and a digit."
-			ErrorPanel.show()
-			return false
-	else:
-		ErrorMessage.text = "Passwords Must Match"
-		ErrorPanel.show()
-		return false
+func _saveProfile() -> void:
+	_send(Step.SAVE_PROFILE, "/save-user", UserCreditentials.create(_username, _email, User.GetHighscore(), User.GetUnlocksDict()).to_json())
 
 
-func IsValidEmail() -> bool:
-	if _regex_matches(EMAIL_PATTERN, EmailInput.text):
-		return true
-	else:
-		ErrorMessage.text = "Invalid Email"
-		ErrorPanel.show()
-		return false
+func _send(step: Step, path: String, body: String) -> void:
+	if HTTPRequestNode.request(User.BASE_URL + path, User.JSON_HEADERS, HTTPClient.METHOD_POST, body) != OK:
+		_fail("Can't reach the server")
+		return
+	_step = step
+	RegisterConfirm.disabled = true
 
 
-func IsValidUsername(username: String) -> bool:
-	# Alphanumeric, underscores, hyphens, and letters from any language, max length 256
-	return _regex_matches(USERNAME_PATTERN, username) and not UsernameFilter.contains_slur(username)
+## Login worked but has no profile: let the player pick a username.
+func FinishProfile(email: String) -> void:
+	_accountEmail = email
+	EmailInput.text = email
+	LoginScreenPanel.hide()
+	show()
+	_showError("No profile found for this email. Pick a username and re-enter your password to finish.")
 
 
-func CreateRegistration() -> void:
-	call_deferred("NewRegRequest")
+func _on_reg_request_request_completed(result: int, responseCode: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	var step := _step
+	_step = Step.IDLE
+	if result != HTTPRequest.RESULT_SUCCESS or responseCode >= 500:
+		_fail("Can't reach the server, try again later")
+		return
+
+	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
+	var dict: Dictionary = response if response is Dictionary else {}
+	# create-user answers HTTP 200 with the real status inside the body
+	var status := int(User.Num(dict.get("status_code", responseCode)))
+	var ok := responseCode in [200, 201] and status in [200, 201]
+
+	if not ok:
+		_fail(_describeError(str(dict.get("response_text", "")) + str(dict.get("error", "")), step))
+	elif step == Step.CREATE_ACCOUNT:
+		_accountEmail = _email
+		_saveProfile()
+	elif step == Step.SAVE_PROFILE:
+		_accountEmail = ""
+		RegisterConfirm.disabled = false
+		hide()
+		LoginScreenPanel.show()
+		LoginScreenPanel.LoginWith(_email, _password)
+		_password = ""
 
 
-#region REQUEST FUNCTIONS
-func UserDataRequest() -> void:
-	# grabs user data from server
-	var userData := UserCreditentials.create(Username, RegistrationEmail, User.GetHighscore(), User.GetUnlocksDict())
-	var userDataJson := userData.to_json()
-	var newRegHeaders: PackedStringArray = ["Content-Type: application/json"]
-	var error := HTTPRequestNode.request("https://forwardvector.uksouth.cloudapp.azure.com/dwam/save-user", newRegHeaders, HTTPClient.METHOD_POST, userDataJson)
-
-
-func NewRegRequest() -> void:
-	# sends new registration request; username goes along so the server can
-	# slur-check it before the Firebase account is created
-	var newReg := UserRegCreditentials.create(RegistrationEmail, RegistrationPasswordConfirmation, true, Username)
-	var newRegBody := newReg.to_json()
-	var newRegHeaders: PackedStringArray = ["Content-Type: application/json"]
-	var error := HTTPRequestNode.request("https://forwardvector.uksouth.cloudapp.azure.com/dwam/create-user", newRegHeaders, HTTPClient.METHOD_POST, newRegBody)
-
-
-func LoginRequest() -> int:
-	# sends login request
-	Login.disabled = true
-	LoginEmailInput.editable = false
-	LoginPass.editable = false
-	if User.GetUsername() == "Guest":
-		var newRegHeaders: PackedStringArray = ["Content-Type: application/json"]
-		var LoginCredentials := UserRegCreditentials.create(RegistrationEmail, RegistrationPasswordConfirmation, true)
-		var JsonString := LoginCredentials.to_json()
-		var error := HTTPLoginRequest.request("https://forwardvector.uksouth.cloudapp.azure.com/dwam/get-user/login", newRegHeaders, HTTPClient.METHOD_POST, JsonString)
-		return error
-	else:
-		UserLabel.text = "Guest"
-		User.Logout()
-		return OK
+func _describeError(serverText: String, step: Step) -> String:
+	if serverText.contains("EMAIL_EXISTS"):
+		return "That email is already registered"
+	if serverText.contains("username is taken"):
+		return "That username is taken, pick another"
+	if serverText.contains("username isn't allowed"):
+		return "That username isn't allowed"
+	if serverText.contains("TOO_MANY_ATTEMPTS_TRY_LATER"):
+		return "Too Many Attempts Try Again Later"
+	if step == Step.SAVE_PROFILE:
+		return "Couldn't save your username, press Register to try again"
+	return "Registration failed"
 #endregion
 
 
-#region COMPLETED REQUESTS
-func _on_reg_request_request_completed(result: int, responseCode: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	var body_text := body.get_string_from_utf8()
-	print("[Registration] reg response ", responseCode, ": ", body_text)
-	var response: Variant = JSON.parse_string(body_text)
-	var dict: Dictionary = response if response is Dictionary else {}
-
-	if responseCode == 200 and int(dict.get("status_code", 0)) != 400:
-		ErrorPanel.hide()
-		RegisterConfirm.disabled = false
-		UIRef.Register = false
-		UIRef.Login = true
-		await get_tree().create_timer(1.0).timeout
-		call_deferred("UserDataRequest")
-		await get_tree().create_timer(1.0).timeout
-		call_deferred("LoginRequest")
-		hide()
-	else:
-		if dict.size() != 0:
-			if int(dict.get("status_code", 0)) == 400:
-				ErrorPanel.show()
-				ErrorMessage.text = "User already exists!"
-		RegisterConfirm.disabled = false
-		UIRef.Login = false
-		UIRef.Register = true
+func _fail(message: String) -> void:
+	_password = ""
+	RegisterConfirm.disabled = false
+	_showError(message)
 
 
-func _on_login_request_request_completed(result: int, responseCode: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	var body_text := body.get_string_from_utf8()
-	print("[Registration] login response ", responseCode, ": ", body_text)
-	var response: Variant = JSON.parse_string(body_text)
-	var dict: Dictionary = response if response is Dictionary else {}
-	await get_tree().create_timer(1.0).timeout
-	if responseCode == 200:
-		Login.disabled = false
-		ErrorPanel.hide()
+func _clearPasswordFields() -> void:
+	PasswordInput.text = ""
+	ConfirmPasswordInput.text = ""
 
-		var username := str(dict.get("username", ""))
-		if not _is_null_or_whitespace(username):
-			User.Login(username)
 
-		var hs: Variant = dict.get("highscore", 0)
-		if hs is Array:
-			hs = hs[0] if not (hs as Array).is_empty() else 0
-		User.SetHighscore(float(hs))
-		User.SetTokens(str(dict.get("id_token", "")), str(dict.get("refresh_token", "")), dict.get("expires_in", ""), str(dict.get("local_id", "")))
-		if not _is_null_or_whitespace(RegistrationEmail):
-			User.SetEmail(RegistrationEmail)
-
-		UserLabel.text = username
-		LoggedInPage.show()
-		hide()
-
-		EmailInput.editable = true
-		PasswordInput.editable = true
-	else:
-		Login.disabled = false
-
-		EmailInput.show()
-		PasswordInput.show()
-		Login.show()
-
-		Logout.hide()
-		UserLabel.hide()
-		if str(dict.get("response_text", "")).contains("TOO_MANY_ATTEMPTS_TRY_LATER"):
-			ErrorMessage.text = "Too Many Attempts Try Again Later"
-		else:
-			ErrorMessage.text = "Invalid Login"
-		ErrorPanel.show()
-		EmailInput.editable = true
-		PasswordInput.editable = true
-#endregion
+func _showError(message: String) -> void:
+	if not is_visible_in_tree():
+		return # the player already left this page
+	ErrorMessage.text = message
+	ErrorPanel.show()
+	(ErrorPanel.get_node("HideTimer") as Timer).start()

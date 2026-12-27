@@ -18,7 +18,7 @@ You have 3 lives, after which you will need to restart and try again!
 All assets, code and sound effects made by Gurki (Matiss Priednieks)
 ### Tools used
 #### Gameplay and visuals
-- Godot 4 Mono
+- Godot 4
 - Blender
 - Krita
 #### Audio

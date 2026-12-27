@@ -1,0 +1,214 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" uid="uid://b13ly217y6e0l" path="res://assets/CutItOut-Regular.otf" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+content_margin_left = 30.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.16, 0.62, 1)
+skew = Vector2(0.12, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 12
+border_color = Color(0.04, 0.05, 0.22, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+content_margin_left = 30.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 8.0
+bg_color = Color(0.96, 0.53, 0.0, 1)
+skew = Vector2(0.12, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 12
+border_color = Color(0.04, 0.05, 0.22, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+content_margin_left = 30.0
+content_margin_top = 4.0
+content_margin_right = 30.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.78, 0.2, 1)
+skew = Vector2(0.12, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.04, 0.05, 0.22, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="field"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+bg_color = Color(0.04, 0.05, 0.22, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.45, 0.7, 1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="field_focus"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+bg_color = Color(0.04, 0.05, 0.22, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.96, 0.53, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="field_off"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.12, 0.3, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.3, 0.4, 0.6, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_left = 0.0
+content_margin_top = 10.0
+content_margin_right = 0.0
+content_margin_bottom = 10.0
+bg_color = Color(0.04, 0.05, 0.22, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.04, 0.05, 0.22, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="track_fill"]
+content_margin_left = 0.0
+content_margin_top = 10.0
+content_margin_right = 0.0
+content_margin_bottom = 10.0
+bg_color = Color(0.96, 0.53, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.04, 0.05, 0.22, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="popup"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+bg_color = Color(0.04, 0.05, 0.22, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.45, 0.7, 1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="popup_hover"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+bg_color = Color(0.96, 0.53, 0, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.96, 0.53, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="Gradient" id="grab_g"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="grab"]
+gradient = SubResource("grab_g")
+width = 26
+height = 52
+
+[sub_resource type="Gradient" id="grab_on_g"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0.8, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="grab_on"]
+gradient = SubResource("grab_on_g")
+width = 26
+height = 52
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 48.0
+content_margin_top = 32.0
+content_margin_right = 48.0
+content_margin_bottom = 40.0
+bg_color = Color(0.1, 0.42, 0.95, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.04, 0.05, 0.22, 1)
+anti_aliasing = false
+
+[resource]
+default_font = ExtResource("1")
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0.04, 0.05, 0.22, 1)
+Button/constants/outline_size = 18
+Button/font_sizes/font_size = 58
+Button/styles/focus = SubResource("focus")
+Button/styles/hover = SubResource("normal")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+Label/colors/font_outline_color = Color(0.04, 0.05, 0.22, 1)
+Label/constants/outline_size = 18
+Label/font_sizes/font_size = 44
+HSlider/icons/grabber = SubResource("grab")
+HSlider/icons/grabber_disabled = SubResource("grab")
+HSlider/icons/grabber_highlight = SubResource("grab_on")
+HSlider/styles/grabber_area = SubResource("track_fill")
+HSlider/styles/grabber_area_highlight = SubResource("track_fill")
+HSlider/styles/slider = SubResource("track")
+LineEdit/colors/caret_color = Color(1, 0.8, 0.2, 1)
+LineEdit/colors/font_color = Color(1, 1, 1, 1)
+LineEdit/colors/font_placeholder_color = Color(0.55, 0.7, 1, 1)
+LineEdit/constants/caret_width = 8
+LineEdit/font_sizes/font_size = 44
+LineEdit/styles/focus = SubResource("field_focus")
+LineEdit/styles/normal = SubResource("field")
+LineEdit/styles/read_only = SubResource("field_off")
+Panel/styles/panel = SubResource("empty")
+PanelContainer/styles/panel = SubResource("empty")
+PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
+PopupMenu/constants/v_separation = 18
+PopupMenu/font_sizes/font_size = 44
+PopupMenu/styles/hover = SubResource("popup_hover")
+PopupMenu/styles/panel = SubResource("popup")
+Title/base_type = &"Label"
+Title/colors/font_color = Color(1, 0.16, 0.2, 1)
+Title/font_sizes/font_size = 80
+Card/base_type = &"PanelContainer"
+Card/styles/panel = SubResource("card")
+OptionButton/constants/arrow_margin = 28
